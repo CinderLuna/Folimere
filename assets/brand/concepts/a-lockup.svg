@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 256" width="960" height="256" role="img" aria-labelledby="title-lockup-a">
+  <title id="title-lockup-a">Folimere - Narrative Folio Lockup</title>
+  <!-- Symbol: Concept A -->
+  <g transform="translate(36, 0)">
+    <path fill="#000000" fill-rule="evenodd"
+          d="M 32 64 C 64 52 94 56 118 72 V 194 C 94 178 64 174 32 186 Z M 118 138 L 78 98 A 12 12 0 1 0 66 110 L 106 150 H 118 Z"/>
+    <path fill="#000000" fill-rule="evenodd"
+          d="M 224 64 C 192 52 162 56 138 72 V 194 C 162 178 192 174 224 186 Z M 138 138 L 178 98 A 12 12 0 1 1 190 110 L 150 150 H 138 Z"/>
+    <circle cx="128" cy="80" r="10" fill="#000000"/>
+  </g>
+  <!-- Wordmark -->
+  <g transform="translate(320, 0)">
+    <text x="0" y="142" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', Roboto, sans-serif" font-size="74" font-weight="700" fill="#000000" letter-spacing="-0.03em">Folimere</text>
+    <text x="4" y="184" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', Roboto, sans-serif" font-size="20" font-weight="600" fill="#666666" letter-spacing="0.22em">MANUSCRIPT &amp; STORYWRITING STUDIO</text>
+  </g>
+</svg>

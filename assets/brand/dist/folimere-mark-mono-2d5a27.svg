@@ -1,0 +1,54 @@
+<svg fill="#2d5a27" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title-folimere-mark"><title>Folimere</title>
+  <title id="title-folimere-mark">Folimere Mark - The Story Leaf</title>
+  <!-- Folimere Official Brand Mark: Botanical Folio Leaf with Branching Story-Vein Narrative Graph -->
+
+  <!-- Top Crown Lobes (Opening Chapters) -->
+  <path fill="#2d5a27"
+        d="M 128 36
+           C 106 48 76 72 64 100
+           C 86 102 108 96 122 84
+           V 50
+           C 122 42 125 38 128 36
+           Z"/>
+  <path fill="#2d5a27"
+        d="M 128 36
+           C 150 48 180 72 192 100
+           C 170 102 148 96 134 84
+           V 50
+           C 134 42 131 38 128 36
+           Z"/>
+
+  <!-- Mid Lateral Lobes (Branching Narrative Arcs) -->
+  <path fill="#2d5a27"
+        d="M 122 98
+           C 104 108 76 116 50 128
+           C 54 154 70 174 94 180
+           C 108 166 118 144 122 120
+           Z"/>
+  <path fill="#2d5a27"
+        d="M 134 98
+           C 152 108 180 116 206 128
+           C 202 154 186 174 162 180
+           C 148 166 138 144 134 120
+           Z"/>
+
+  <!-- Base Lobes & Manuscript Petiole (Origin Premise) -->
+  <path fill="#2d5a27"
+        d="M 122 136
+           C 116 156 106 174 92 188
+           C 104 196 116 202 122 206
+           Z"/>
+  <path fill="#2d5a27"
+        d="M 134 136
+           C 140 156 150 174 164 188
+           C 152 196 140 202 134 206
+           Z"/>
+
+  <!-- Central Stem / Quill Shaft -->
+  <path fill="#2d5a27"
+        d="M 125 48
+           H 131
+           V 216
+           C 131 220 125 220 125 216
+           Z"/>
+</svg>

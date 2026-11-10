@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640" role="img" aria-labelledby="title desc">
+<title id="title">Stargazer character logo</title>
+<desc id="desc">A whimsical butter-yellow crescent character wearing a lavender sleeve, with a crooked smile and a golden star dangling from its long pointed tip.</desc>
+<g stroke="#39334D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+<!-- A tiny oversized sleeve gives the character its handmade personality. -->
+<path d="M228 397 166 449 187 530 259 530 285 444Z" fill="#ADA0D0"/>
+<path d="m175 482 17 48h61l9-29" fill="#8879B0" stroke="none"/>
+<path d="m166 449 21 81h72l26-86" fill="none"/>
+<path d="m188 454 34 19 44-21" fill="none" stroke-width="4"/>
+<path d="M282 445Q309 467 298 511" fill="none"/>
+<!-- Preserve the sketch's tall, asymmetric, almost wizard-like crescent. -->
+<path d="M392 83C336 119 277 153 250 201L217 267C197 301 203 360 226 394C251 423 288 443 323 475C357 505 393 518 447 526C392 494 365 481 355 422C346 368 331 346 317 313C304 284 315 264 324 250L325 212C322 177 359 131 392 83Z" fill="#F8E6AD"/>
+<!-- A narrow golden edge follows the original silhouette. -->
+<path d="M392 83C336 119 277 153 250 201L217 267C197 301 203 360 226 394C251 423 288 443 323 475C357 505 393 518 447 526C383 510 347 487 317 454C278 417 239 397 226 356C210 306 227 268 250 224C281 163 337 128 392 83Z" fill="#E6BE6C" stroke="none"/>
+<path d="M392 83C336 119 277 153 250 201L217 267C197 301 203 360 226 394C251 423 288 443 323 475C357 505 393 518 447 526C392 494 365 481 355 422C346 368 331 346 317 313C304 284 315 264 324 250L325 212C322 177 359 131 392 83Z" fill="none"/>
+<path d="M207 327Q204 343 188 346M351 408Q355 432 355 451" fill="none"/>
+<!-- Tiny oval eyes and an off-center smile retain the drawing's expression. -->
+<ellipse cx="259" cy="259" rx="7" ry="5" fill="#39334D" stroke="none"/>
+<ellipse cx="299" cy="256" rx="7" ry="5" fill="#39334D" stroke="none"/>
+<path d="m246 239 10-3M293 234l10 2" fill="none" stroke-width="3"/>
+<g fill="#D99288" stroke="none"><ellipse cx="242" cy="280" rx="11" ry="6"/><ellipse cx="303" cy="278" rx="9" ry="5"/></g>
+<path d="M271 367Q293 373 307 371Q318 370 323 361" fill="none" stroke-width="5"/>
+<!-- The star hangs on a slightly bowed thread, like a fishing lure. -->
+<path d="M392 83Q385 139 391 182" fill="none" stroke-width="3.5"/>
+<path d="m391 176 7 15 17 2-13 12 3 17-15-9-16 8 4-17-12-13 18-1Z" fill="#EABC58" stroke-width="4.5"/>
+<path d="m391 188 2 9 10 1-10 4-3 9-1-11-9-4 10 1Z" fill="#FFF5CC" stroke="none"/>
+<!-- One embroidered star links the sleeve to the hanging charm. -->
+<path d="m220 488 3 7 8 1-6 5 1 8-6-4-7 4 2-8-6-5 8-1Z" fill="#F8E6AD" stroke-width="2.5"/>
+</g>
+</svg>

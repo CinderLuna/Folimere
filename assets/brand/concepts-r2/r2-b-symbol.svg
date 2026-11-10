@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title-r2-b">
+  <title id="title-r2-b">Folimere - Unfurling Crozier F</title>
+  <!-- Concept 2: Organic Spiral Folio Ribbon / Unfurling Fern Crozier Monogram -->
+
+  <!-- Vertical Quill / Manuscript Spine -->
+  <path fill="#000000"
+        d="M 46 48
+           C 46 40 54 36 62 36
+           H 78
+           V 206
+           C 78 214 70 220 62 220
+           C 54 220 46 214 46 206
+           Z"/>
+
+  <!-- Upper Unfurling Folio Leaf / Top Arm of F -->
+  <path fill="#000000"
+        d="M 78 36
+           H 162
+           C 188 36 210 58 210 84
+           C 210 108 190 126 166 126
+           C 146 126 130 112 130 94
+           C 130 80 142 70 156 70
+           C 166 70 172 76 172 84
+           C 172 90 166 96 160 96
+           C 156 96 152 92 152 88
+           C 152 84 156 82 158 82
+           C 152 80 144 86 144 92
+           C 144 102 152 110 164 110
+           C 178 110 194 98 194 84
+           C 194 66 178 52 160 52
+           H 78
+           Z"/>
+
+  <!-- Lower Branching Folio Shoot / Crossbar of F -->
+  <path fill="#000000"
+        d="M 78 122
+           H 136
+           C 158 122 174 138 174 158
+           C 174 176 160 190 142 190
+           C 126 190 114 180 114 166
+           C 114 154 124 146 134 146
+           C 142 146 146 150 146 156
+           C 146 160 142 164 138 164
+           C 134 164 132 160 134 158
+           C 130 156 126 160 126 164
+           C 126 172 132 178 140 178
+           C 150 178 160 168 160 158
+           C 160 146 148 136 134 136
+           H 78
+           Z"/>
+</svg>

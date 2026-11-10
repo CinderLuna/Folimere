@@ -1,0 +1,16 @@
+* text=auto
+*.cpp text eol=lf
+*.h text eol=lf
+*.cmake text eol=lf
+CMakeLists.txt text eol=lf
+*.md text eol=lf
+.clang-format text eol=lf
+.clang-tidy text eol=lf
+*.py text eol=lf
+*.bat text eol=crlf
+*.svg text eol=lf
+*.png binary
+*.webp binary
+# Preserve vendored upstream files byte for byte, including their notices.
+third_party/** -text
+assets/dictionaries/** -text

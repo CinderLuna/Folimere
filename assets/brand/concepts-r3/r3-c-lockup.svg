@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 256" width="960" height="256" role="img" aria-labelledby="title-r3-lockup-c">
+  <title id="title-r3-lockup-c">Folimere - The Open Folio &amp; Quill Lockup</title>
+  <!-- Symbol: Concept 3 -->
+  <g transform="translate(36, 0)">
+    <path fill="#000000" d="M 118 56 C 92 52 66 60 52 68 C 52 108 52 148 52 172 C 70 164 96 160 118 166 Z"/>
+    <path fill="#000000" d="M 64 100 C 80 94 98 94 114 98 V 90 C 96 86 78 86 64 92 Z"/>
+    <path fill="#000000" d="M 64 128 C 80 122 98 122 114 126 V 118 C 96 114 78 114 64 120 Z"/>
+    <path fill="#000000" d="M 138 56 C 164 52 190 60 204 68 C 204 108 204 148 204 172 C 186 164 160 160 138 166 Z"/>
+    <path fill="#000000" d="M 192 100 C 176 94 158 94 142 98 V 90 C 160 86 178 86 192 92 Z"/>
+    <path fill="#000000" d="M 192 128 C 176 122 158 122 142 126 V 118 C 160 114 178 114 192 120 Z"/>
+    <path fill="#000000" d="M 125 44 C 125 38 128 36 128 36 C 128 36 131 38 131 44 V 176 C 136 182 138 188 138 194 C 138 204 132 214 128 220 C 124 214 118 204 118 194 C 118 188 120 182 125 176 Z"/>
+  </g>
+  <!-- Wordmark -->
+  <g transform="translate(320, 0)">
+    <text x="0" y="142" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', Roboto, sans-serif" font-size="74" font-weight="700" fill="#000000" letter-spacing="-0.03em">Folimere</text>
+    <text x="4" y="184" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', Roboto, sans-serif" font-size="20" font-weight="600" fill="#666666" letter-spacing="0.22em">MANUSCRIPT &amp; STORYWRITING STUDIO</text>
+  </g>
+</svg>

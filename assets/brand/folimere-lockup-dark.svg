@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 256" width="960" height="256" role="img" aria-labelledby="title-folimere-lockup-dark">
+  <title id="title-folimere-lockup-dark">Folimere - Horizontal Lockup (Dark Backgrounds)</title>
+  <!-- Symbol -->
+  <g transform="translate(36, 0)">
+    <path fill="#F8F7F2" d="M 128 36 C 106 48 76 72 64 100 C 86 102 108 96 122 84 V 50 C 122 42 125 38 128 36 Z"/>
+    <path fill="#F8F7F2" d="M 128 36 C 150 48 180 72 192 100 C 170 102 148 96 134 84 V 50 C 134 42 131 38 128 36 Z"/>
+    <path fill="#F8F7F2" d="M 122 98 C 104 108 76 116 50 128 C 54 154 70 174 94 180 C 108 166 118 144 122 120 Z"/>
+    <path fill="#F8F7F2" d="M 134 98 C 152 108 180 116 206 128 C 202 154 186 174 162 180 C 148 166 138 144 134 120 Z"/>
+    <path fill="#F8F7F2" d="M 122 136 C 116 156 106 174 92 188 C 104 196 116 202 122 206 Z"/>
+    <path fill="#F8F7F2" d="M 134 136 C 140 156 150 174 164 188 C 152 196 140 202 134 206 Z"/>
+    <path fill="#34D399" d="M 125 48 H 131 V 216 C 131 220 125 220 125 216 Z"/>
+  </g>
+  <!-- Wordmark -->
+  <g transform="translate(320, 0)">
+    <text x="0" y="142" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', Roboto, sans-serif" font-size="74" font-weight="700" fill="#FFFFFF" letter-spacing="-0.03em">Folimere</text>
+    <text x="4" y="184" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', Roboto, sans-serif" font-size="20" font-weight="600" fill="#9CA3AF" letter-spacing="0.22em">MANUSCRIPT &amp; STORYWRITING STUDIO</text>
+  </g>
+</svg>

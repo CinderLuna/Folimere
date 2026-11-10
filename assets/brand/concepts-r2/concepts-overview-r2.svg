@@ -1,0 +1,592 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="984" viewBox="0 0 1600 984"><defs><filter id="grey"><feColorMatrix type="saturate" values="0"/></filter></defs><rect width="1600" height="984" fill="#f7f7f4"/><text x="60" y="78" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="40" font-weight="700" fill="#161616">Folimere — Logo Concepts (Set 2)</text><text x="60" y="116" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" fill="#6b6b6b">Branching variations on the Story Leaf F motif — literary, botanical &amp; graph-driven</text><rect x="60" y="150" width="474.667" height="774" rx="18" fill="#fff" stroke="#161616" stroke-width="2"/><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title-r2-a" viewBox="0 0 256 256" x="90" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <title id="c0-title-r2-a">Folimere - Botanical Quill F</title>
+  <!-- Concept 1: Sweeping lanceolate botanical leaves sprouting from a tapered quill stem -->
+
+  <!-- Quill Spine / Manuscript Stem -->
+  <path fill="#000000"
+        d="M 50 48
+           C 50 40 57 36 65 36
+           C 73 36 80 40 80 48
+           V 194
+           C 80 206 74 215 65 220
+           C 56 215 50 206 50 194
+           Z"/>
+
+  <!-- Upper Story Leaf / Top Arm of F -->
+  <path fill="#000000"
+        d="M 80 36
+           C 122 36 170 42 206 66
+           C 184 88 150 96 122 96
+           C 102 96 90 88 80 78
+           Z"/>
+
+  <!-- Middle Story Leaf / Crossbar of F -->
+  <path fill="#000000"
+        d="M 80 114
+           C 112 112 144 118 174 138
+           C 152 158 126 162 104 162
+           C 92 162 84 156 80 148
+           Z"/>
+</svg></g><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title-r2-lockup-a" viewBox="0 0 960 256" x="90" y="514" width="414.667" height="120" preserveAspectRatio="xMidYMid meet">
+  <title id="l0-title-r2-lockup-a">Folimere - Botanical Quill F Lockup</title>
+  <!-- Symbol: Concept A -->
+  <g transform="translate(36, 0)">
+    <path fill="#000000"
+          d="M 50 48
+             C 50 40 57 36 65 36
+             C 73 36 80 40 80 48
+             V 194
+             C 80 206 74 215 65 220
+             C 56 215 50 206 50 194
+             Z"/>
+    <path fill="#000000"
+          d="M 80 36
+             C 122 36 170 42 206 66
+             C 184 88 150 96 122 96
+             C 102 96 90 88 80 78
+             Z"/>
+    <path fill="#000000"
+          d="M 80 114
+             C 112 112 144 118 174 138
+             C 152 158 126 162 104 162
+             C 92 162 84 156 80 148
+             Z"/>
+  </g>
+  <!-- Wordmark -->
+  <g transform="translate(320, 0)">
+    <text x="0" y="142" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', Roboto, sans-serif" font-size="74" font-weight="700" fill="#000000" letter-spacing="-0.03em">Folimere</text>
+    <text x="4" y="184" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', Roboto, sans-serif" font-size="20" font-weight="600" fill="#666666" letter-spacing="0.22em">MANUSCRIPT &amp; STORYWRITING STUDIO</text>
+  </g>
+</svg></g><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title-r2-a" viewBox="0 0 256 256" x="90" y="660" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title id="s064-title-r2-a">Folimere - Botanical Quill F</title>
+  <!-- Concept 1: Sweeping lanceolate botanical leaves sprouting from a tapered quill stem -->
+
+  <!-- Quill Spine / Manuscript Stem -->
+  <path fill="#000000"
+        d="M 50 48
+           C 50 40 57 36 65 36
+           C 73 36 80 40 80 48
+           V 194
+           C 80 206 74 215 65 220
+           C 56 215 50 206 50 194
+           Z"/>
+
+  <!-- Upper Story Leaf / Top Arm of F -->
+  <path fill="#000000"
+        d="M 80 36
+           C 122 36 170 42 206 66
+           C 184 88 150 96 122 96
+           C 102 96 90 88 80 78
+           Z"/>
+
+  <!-- Middle Story Leaf / Crossbar of F -->
+  <path fill="#000000"
+        d="M 80 114
+           C 112 112 144 118 174 138
+           C 152 158 126 162 104 162
+           C 92 162 84 156 80 148
+           Z"/>
+</svg></g><text x="122" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title-r2-a" viewBox="0 0 256 256" x="180" y="692" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title id="s032-title-r2-a">Folimere - Botanical Quill F</title>
+  <!-- Concept 1: Sweeping lanceolate botanical leaves sprouting from a tapered quill stem -->
+
+  <!-- Quill Spine / Manuscript Stem -->
+  <path fill="#000000"
+        d="M 50 48
+           C 50 40 57 36 65 36
+           C 73 36 80 40 80 48
+           V 194
+           C 80 206 74 215 65 220
+           C 56 215 50 206 50 194
+           Z"/>
+
+  <!-- Upper Story Leaf / Top Arm of F -->
+  <path fill="#000000"
+        d="M 80 36
+           C 122 36 170 42 206 66
+           C 184 88 150 96 122 96
+           C 102 96 90 88 80 78
+           Z"/>
+
+  <!-- Middle Story Leaf / Crossbar of F -->
+  <path fill="#000000"
+        d="M 80 114
+           C 112 112 144 118 174 138
+           C 152 158 126 162 104 162
+           C 92 162 84 156 80 148
+           Z"/>
+</svg></g><text x="196" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title-r2-a" viewBox="0 0 256 256" x="238" y="708" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title id="s016-title-r2-a">Folimere - Botanical Quill F</title>
+  <!-- Concept 1: Sweeping lanceolate botanical leaves sprouting from a tapered quill stem -->
+
+  <!-- Quill Spine / Manuscript Stem -->
+  <path fill="#000000"
+        d="M 50 48
+           C 50 40 57 36 65 36
+           C 73 36 80 40 80 48
+           V 194
+           C 80 206 74 215 65 220
+           C 56 215 50 206 50 194
+           Z"/>
+
+  <!-- Upper Story Leaf / Top Arm of F -->
+  <path fill="#000000"
+        d="M 80 36
+           C 122 36 170 42 206 66
+           C 184 88 150 96 122 96
+           C 102 96 90 88 80 78
+           Z"/>
+
+  <!-- Middle Story Leaf / Crossbar of F -->
+  <path fill="#000000"
+        d="M 80 114
+           C 112 112 144 118 174 138
+           C 152 158 126 162 104 162
+           C 92 162 84 156 80 148
+           Z"/>
+</svg></g><text x="246" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="90.0" y="780" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">A · The Botanical Quill F</text><text x="90.0" y="808" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#161616" letter-spacing="1.5">RECOMMENDED</text><text x="90.0" y="842" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">Dynamic calligraphic F with sweeping</text><text x="90.0" y="868" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">lanceolate botanical leaves and a tapered</text><text x="90.0" y="894" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">quill spine.</text><rect x="562.667" y="150" width="474.667" height="774" rx="18" fill="#fff" stroke="#e4e4e0" stroke-width="1"/><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title-r2-b" viewBox="0 0 256 256" x="592.667" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <title id="c1-title-r2-b">Folimere - Unfurling Crozier F</title>
+  <!-- Concept 2: Organic Spiral Folio Ribbon / Unfurling Fern Crozier Monogram -->
+
+  <!-- Vertical Quill / Manuscript Spine -->
+  <path fill="#000000"
+        d="M 46 48
+           C 46 40 54 36 62 36
+           H 78
+           V 206
+           C 78 214 70 220 62 220
+           C 54 220 46 214 46 206
+           Z"/>
+
+  <!-- Upper Unfurling Folio Leaf / Top Arm of F -->
+  <path fill="#000000"
+        d="M 78 36
+           H 162
+           C 188 36 210 58 210 84
+           C 210 108 190 126 166 126
+           C 146 126 130 112 130 94
+           C 130 80 142 70 156 70
+           C 166 70 172 76 172 84
+           C 172 90 166 96 160 96
+           C 156 96 152 92 152 88
+           C 152 84 156 82 158 82
+           C 152 80 144 86 144 92
+           C 144 102 152 110 164 110
+           C 178 110 194 98 194 84
+           C 194 66 178 52 160 52
+           H 78
+           Z"/>
+
+  <!-- Lower Branching Folio Shoot / Crossbar of F -->
+  <path fill="#000000"
+        d="M 78 122
+           H 136
+           C 158 122 174 138 174 158
+           C 174 176 160 190 142 190
+           C 126 190 114 180 114 166
+           C 114 154 124 146 134 146
+           C 142 146 146 150 146 156
+           C 146 160 142 164 138 164
+           C 134 164 132 160 134 158
+           C 130 156 126 160 126 164
+           C 126 172 132 178 140 178
+           C 150 178 160 168 160 158
+           C 160 146 148 136 134 136
+           H 78
+           Z"/>
+</svg></g><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title-r2-lockup-b" viewBox="0 0 960 256" x="592.667" y="514" width="414.667" height="120" preserveAspectRatio="xMidYMid meet">
+  <title id="l1-title-r2-lockup-b">Folimere - Unfurling Crozier F Lockup</title>
+  <!-- Symbol: Concept B -->
+  <g transform="translate(36, 0)">
+    <path fill="#000000"
+          d="M 46 48
+             C 46 40 54 36 62 36
+             H 78
+             V 206
+             C 78 214 70 220 62 220
+             C 54 220 46 214 46 206
+             Z"/>
+    <path fill="#000000"
+          d="M 78 36
+             H 162
+             C 188 36 210 58 210 84
+             C 210 108 190 126 166 126
+             C 146 126 130 112 130 94
+             C 130 80 142 70 156 70
+             C 166 70 172 76 172 84
+             C 172 90 166 96 160 96
+             C 156 96 152 92 152 88
+             C 152 84 156 82 158 82
+             C 152 80 144 86 144 92
+             C 144 102 152 110 164 110
+             C 178 110 194 98 194 84
+             C 194 66 178 52 160 52
+             H 78
+             Z"/>
+    <path fill="#000000"
+          d="M 78 122
+             H 136
+             C 158 122 174 138 174 158
+             C 174 176 160 190 142 190
+             C 126 190 114 180 114 166
+             C 114 154 124 146 134 146
+             C 142 146 146 150 146 156
+             C 146 160 142 164 138 164
+             C 134 164 132 160 134 158
+             C 130 156 126 160 126 164
+             C 126 172 132 178 140 178
+             C 150 178 160 168 160 158
+             C 160 146 148 136 134 136
+             H 78
+             Z"/>
+  </g>
+  <!-- Wordmark -->
+  <g transform="translate(320, 0)">
+    <text x="0" y="142" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', Roboto, sans-serif" font-size="74" font-weight="700" fill="#000000" letter-spacing="-0.03em">Folimere</text>
+    <text x="4" y="184" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', Roboto, sans-serif" font-size="20" font-weight="600" fill="#666666" letter-spacing="0.22em">MANUSCRIPT &amp; STORYWRITING STUDIO</text>
+  </g>
+</svg></g><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title-r2-b" viewBox="0 0 256 256" x="592.667" y="660" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title id="s164-title-r2-b">Folimere - Unfurling Crozier F</title>
+  <!-- Concept 2: Organic Spiral Folio Ribbon / Unfurling Fern Crozier Monogram -->
+
+  <!-- Vertical Quill / Manuscript Spine -->
+  <path fill="#000000"
+        d="M 46 48
+           C 46 40 54 36 62 36
+           H 78
+           V 206
+           C 78 214 70 220 62 220
+           C 54 220 46 214 46 206
+           Z"/>
+
+  <!-- Upper Unfurling Folio Leaf / Top Arm of F -->
+  <path fill="#000000"
+        d="M 78 36
+           H 162
+           C 188 36 210 58 210 84
+           C 210 108 190 126 166 126
+           C 146 126 130 112 130 94
+           C 130 80 142 70 156 70
+           C 166 70 172 76 172 84
+           C 172 90 166 96 160 96
+           C 156 96 152 92 152 88
+           C 152 84 156 82 158 82
+           C 152 80 144 86 144 92
+           C 144 102 152 110 164 110
+           C 178 110 194 98 194 84
+           C 194 66 178 52 160 52
+           H 78
+           Z"/>
+
+  <!-- Lower Branching Folio Shoot / Crossbar of F -->
+  <path fill="#000000"
+        d="M 78 122
+           H 136
+           C 158 122 174 138 174 158
+           C 174 176 160 190 142 190
+           C 126 190 114 180 114 166
+           C 114 154 124 146 134 146
+           C 142 146 146 150 146 156
+           C 146 160 142 164 138 164
+           C 134 164 132 160 134 158
+           C 130 156 126 160 126 164
+           C 126 172 132 178 140 178
+           C 150 178 160 168 160 158
+           C 160 146 148 136 134 136
+           H 78
+           Z"/>
+</svg></g><text x="624.667" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title-r2-b" viewBox="0 0 256 256" x="682.667" y="692" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title id="s132-title-r2-b">Folimere - Unfurling Crozier F</title>
+  <!-- Concept 2: Organic Spiral Folio Ribbon / Unfurling Fern Crozier Monogram -->
+
+  <!-- Vertical Quill / Manuscript Spine -->
+  <path fill="#000000"
+        d="M 46 48
+           C 46 40 54 36 62 36
+           H 78
+           V 206
+           C 78 214 70 220 62 220
+           C 54 220 46 214 46 206
+           Z"/>
+
+  <!-- Upper Unfurling Folio Leaf / Top Arm of F -->
+  <path fill="#000000"
+        d="M 78 36
+           H 162
+           C 188 36 210 58 210 84
+           C 210 108 190 126 166 126
+           C 146 126 130 112 130 94
+           C 130 80 142 70 156 70
+           C 166 70 172 76 172 84
+           C 172 90 166 96 160 96
+           C 156 96 152 92 152 88
+           C 152 84 156 82 158 82
+           C 152 80 144 86 144 92
+           C 144 102 152 110 164 110
+           C 178 110 194 98 194 84
+           C 194 66 178 52 160 52
+           H 78
+           Z"/>
+
+  <!-- Lower Branching Folio Shoot / Crossbar of F -->
+  <path fill="#000000"
+        d="M 78 122
+           H 136
+           C 158 122 174 138 174 158
+           C 174 176 160 190 142 190
+           C 126 190 114 180 114 166
+           C 114 154 124 146 134 146
+           C 142 146 146 150 146 156
+           C 146 160 142 164 138 164
+           C 134 164 132 160 134 158
+           C 130 156 126 160 126 164
+           C 126 172 132 178 140 178
+           C 150 178 160 168 160 158
+           C 160 146 148 136 134 136
+           H 78
+           Z"/>
+</svg></g><text x="698.667" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title-r2-b" viewBox="0 0 256 256" x="740.667" y="708" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title id="s116-title-r2-b">Folimere - Unfurling Crozier F</title>
+  <!-- Concept 2: Organic Spiral Folio Ribbon / Unfurling Fern Crozier Monogram -->
+
+  <!-- Vertical Quill / Manuscript Spine -->
+  <path fill="#000000"
+        d="M 46 48
+           C 46 40 54 36 62 36
+           H 78
+           V 206
+           C 78 214 70 220 62 220
+           C 54 220 46 214 46 206
+           Z"/>
+
+  <!-- Upper Unfurling Folio Leaf / Top Arm of F -->
+  <path fill="#000000"
+        d="M 78 36
+           H 162
+           C 188 36 210 58 210 84
+           C 210 108 190 126 166 126
+           C 146 126 130 112 130 94
+           C 130 80 142 70 156 70
+           C 166 70 172 76 172 84
+           C 172 90 166 96 160 96
+           C 156 96 152 92 152 88
+           C 152 84 156 82 158 82
+           C 152 80 144 86 144 92
+           C 144 102 152 110 164 110
+           C 178 110 194 98 194 84
+           C 194 66 178 52 160 52
+           H 78
+           Z"/>
+
+  <!-- Lower Branching Folio Shoot / Crossbar of F -->
+  <path fill="#000000"
+        d="M 78 122
+           H 136
+           C 158 122 174 138 174 158
+           C 174 176 160 190 142 190
+           C 126 190 114 180 114 166
+           C 114 154 124 146 134 146
+           C 142 146 146 150 146 156
+           C 146 160 142 164 138 164
+           C 134 164 132 160 134 158
+           C 130 156 126 160 126 164
+           C 126 172 132 178 140 178
+           C 150 178 160 168 160 158
+           C 160 146 148 136 134 136
+           H 78
+           Z"/>
+</svg></g><text x="748.667" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="592.6666666666667" y="780" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">B · The Unfurling Crozier F</text><text x="592.6666666666667" y="814" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">Elevated spiral fern frond &amp; parchment</text><text x="592.6666666666667" y="840" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">scroll ribbon curling into an organic</text><text x="592.6666666666667" y="866" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">letterform.</text><rect x="1065.33" y="150" width="474.667" height="774" rx="18" fill="#fff" stroke="#e4e4e0" stroke-width="1"/><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title-r2-c" viewBox="0 0 256 256" x="1095.33" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <title id="c2-title-r2-c">Folimere - Branching Story Graph F</title>
+  <!-- Concept 3: Dual-ribbon Narrative Tree forming Letter F with Story Nodes & Leaf Terminals -->
+
+  <!-- Primary Story Stem & Upper Leaf Arc -->
+  <path fill="#000000"
+        d="M 52 56
+           C 52 45 61 36 72 36
+           H 194
+           C 202 36 208 42 208 50
+           C 208 58 202 64 194 64
+           H 84
+           V 194
+           C 84 207 73 218 60 218
+           C 55 218 52 214 52 208
+           Z"/>
+
+  <!-- Divergent Story Branch & Crossbar -->
+  <path fill="#000000"
+        d="M 84 116
+           H 158
+           C 166 116 172 122 172 130
+           C 172 138 166 144 158 144
+           H 84
+           Z"/>
+
+  <!-- Botanical Story Leaf Accent (Upper Canopy Node) -->
+  <path fill="#000000"
+        d="M 148 64
+           C 148 88 174 104 204 104
+           C 204 80 178 64 148 64
+           Z"/>
+
+  <!-- Botanical Story Leaf Accent (Crossbar Node) -->
+  <path fill="#000000"
+        d="M 124 144
+           C 124 164 146 178 170 178
+           C 170 158 148 144 124 144
+           Z"/>
+</svg></g><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title-r2-lockup-c" viewBox="0 0 960 256" x="1095.33" y="514" width="414.667" height="120" preserveAspectRatio="xMidYMid meet">
+  <title id="l2-title-r2-lockup-c">Folimere - Branching Story Graph F Lockup</title>
+  <!-- Symbol: Concept C -->
+  <g transform="translate(36, 0)">
+    <path fill="#000000"
+          d="M 52 56
+             C 52 45 61 36 72 36
+             H 194
+             C 202 36 208 42 208 50
+             C 208 58 202 64 194 64
+             H 84
+             V 194
+             C 84 207 73 218 60 218
+             C 55 218 52 214 52 208
+             Z"/>
+    <path fill="#000000"
+          d="M 84 116
+             H 158
+             C 166 116 172 122 172 130
+             C 172 138 166 144 158 144
+             H 84
+             Z"/>
+    <path fill="#000000"
+          d="M 148 64
+             C 148 88 174 104 204 104
+             C 204 80 178 64 148 64
+             Z"/>
+    <path fill="#000000"
+          d="M 124 144
+             C 124 164 146 178 170 178
+             C 170 158 148 144 124 144
+             Z"/>
+  </g>
+  <!-- Wordmark -->
+  <g transform="translate(320, 0)">
+    <text x="0" y="142" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', Roboto, sans-serif" font-size="74" font-weight="700" fill="#000000" letter-spacing="-0.03em">Folimere</text>
+    <text x="4" y="184" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', Roboto, sans-serif" font-size="20" font-weight="600" fill="#666666" letter-spacing="0.22em">MANUSCRIPT &amp; STORYWRITING STUDIO</text>
+  </g>
+</svg></g><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title-r2-c" viewBox="0 0 256 256" x="1095.33" y="660" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title id="s264-title-r2-c">Folimere - Branching Story Graph F</title>
+  <!-- Concept 3: Dual-ribbon Narrative Tree forming Letter F with Story Nodes & Leaf Terminals -->
+
+  <!-- Primary Story Stem & Upper Leaf Arc -->
+  <path fill="#000000"
+        d="M 52 56
+           C 52 45 61 36 72 36
+           H 194
+           C 202 36 208 42 208 50
+           C 208 58 202 64 194 64
+           H 84
+           V 194
+           C 84 207 73 218 60 218
+           C 55 218 52 214 52 208
+           Z"/>
+
+  <!-- Divergent Story Branch & Crossbar -->
+  <path fill="#000000"
+        d="M 84 116
+           H 158
+           C 166 116 172 122 172 130
+           C 172 138 166 144 158 144
+           H 84
+           Z"/>
+
+  <!-- Botanical Story Leaf Accent (Upper Canopy Node) -->
+  <path fill="#000000"
+        d="M 148 64
+           C 148 88 174 104 204 104
+           C 204 80 178 64 148 64
+           Z"/>
+
+  <!-- Botanical Story Leaf Accent (Crossbar Node) -->
+  <path fill="#000000"
+        d="M 124 144
+           C 124 164 146 178 170 178
+           C 170 158 148 144 124 144
+           Z"/>
+</svg></g><text x="1127.33" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title-r2-c" viewBox="0 0 256 256" x="1185.33" y="692" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title id="s232-title-r2-c">Folimere - Branching Story Graph F</title>
+  <!-- Concept 3: Dual-ribbon Narrative Tree forming Letter F with Story Nodes & Leaf Terminals -->
+
+  <!-- Primary Story Stem & Upper Leaf Arc -->
+  <path fill="#000000"
+        d="M 52 56
+           C 52 45 61 36 72 36
+           H 194
+           C 202 36 208 42 208 50
+           C 208 58 202 64 194 64
+           H 84
+           V 194
+           C 84 207 73 218 60 218
+           C 55 218 52 214 52 208
+           Z"/>
+
+  <!-- Divergent Story Branch & Crossbar -->
+  <path fill="#000000"
+        d="M 84 116
+           H 158
+           C 166 116 172 122 172 130
+           C 172 138 166 144 158 144
+           H 84
+           Z"/>
+
+  <!-- Botanical Story Leaf Accent (Upper Canopy Node) -->
+  <path fill="#000000"
+        d="M 148 64
+           C 148 88 174 104 204 104
+           C 204 80 178 64 148 64
+           Z"/>
+
+  <!-- Botanical Story Leaf Accent (Crossbar Node) -->
+  <path fill="#000000"
+        d="M 124 144
+           C 124 164 146 178 170 178
+           C 170 158 148 144 124 144
+           Z"/>
+</svg></g><text x="1201.33" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title-r2-c" viewBox="0 0 256 256" x="1243.33" y="708" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title id="s216-title-r2-c">Folimere - Branching Story Graph F</title>
+  <!-- Concept 3: Dual-ribbon Narrative Tree forming Letter F with Story Nodes & Leaf Terminals -->
+
+  <!-- Primary Story Stem & Upper Leaf Arc -->
+  <path fill="#000000"
+        d="M 52 56
+           C 52 45 61 36 72 36
+           H 194
+           C 202 36 208 42 208 50
+           C 208 58 202 64 194 64
+           H 84
+           V 194
+           C 84 207 73 218 60 218
+           C 55 218 52 214 52 208
+           Z"/>
+
+  <!-- Divergent Story Branch & Crossbar -->
+  <path fill="#000000"
+        d="M 84 116
+           H 158
+           C 166 116 172 122 172 130
+           C 172 138 166 144 158 144
+           H 84
+           Z"/>
+
+  <!-- Botanical Story Leaf Accent (Upper Canopy Node) -->
+  <path fill="#000000"
+        d="M 148 64
+           C 148 88 174 104 204 104
+           C 204 80 178 64 148 64
+           Z"/>
+
+  <!-- Botanical Story Leaf Accent (Crossbar Node) -->
+  <path fill="#000000"
+        d="M 124 144
+           C 124 164 146 178 170 178
+           C 170 158 148 144 124 144
+           Z"/>
+</svg></g><text x="1251.33" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="1095.3333333333335" y="780" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">C · The Branching Story Graph F</text><text x="1095.3333333333335" y="814" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">Architectural decision tree and narrative</text><text x="1095.3333333333335" y="840" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">story graph with botanical leaf node</text><text x="1095.3333333333335" y="866" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">accents.</text></svg>

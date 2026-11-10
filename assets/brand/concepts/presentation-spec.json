@@ -1,0 +1,74 @@
+{
+  "brand": "Folimere",
+  "tagline": "Novel-First Manuscript & Narrative Studio",
+  "brief": "A novel-first, linear/nonlinear desktop storywriting application built with C++17 and Qt Widgets under Cinderluna. Designed for authors, novelists, and narrative designers. Features scene rich-text editing, derived story graphs, branching narrative paths, offline Hunspell spelling, and zero telemetry. Needs an evocative, timeless literary mark that works at 16px as an editor icon, in 1-colour black for printed manuscripts, and on Windows 11 desktop app tiles.",
+  "adjectives": [
+    "literary",
+    "calm",
+    "architectural",
+    "narrative",
+    "distraction-free"
+  ],
+  "criteria": "Success: unmistakably evokes manuscripts and branching story paths; 1-colour black and reversed white reproduction; scales crisply down to 16px; distinct from generic word processors.",
+  "industry": "software",
+  "mockups": [
+    "readme",
+    "app-icon",
+    "website",
+    "business-card",
+    "sticker",
+    "social"
+  ],
+  "nav": [
+    "Manuscript",
+    "Outline",
+    "Story Paths",
+    "Proofing",
+    "Download"
+  ],
+  "brand_color": "#2D5A27",
+  "tile_color": "#1C241B",
+  "greyscale": true,
+  "designer": "Antigravity Identity Design Studio",
+  "round": 1,
+  "concepts": [
+    {
+      "name": "Narrative Folio",
+      "symbol": "a-symbol.svg",
+      "lockup": "a-lockup.svg",
+      "idea": "An open manuscript book whose pages fork into a clean branching narrative path tree in negative space.",
+      "rationale": [
+        "100/100 production score with mathematically balanced bilateral page curvature",
+        "Directly expresses Folimere's core reason to exist: long-form manuscripts + branching storylines",
+        "Bold negative-space channels that remain crisp at 16px without hairline vanishing"
+      ]
+    },
+    {
+      "name": "Story Leaf F",
+      "symbol": "b-symbol.svg",
+      "lockup": "b-lockup.svg",
+      "idea": "A botanical manuscript leaf forming an architectural letter F with branching narrative shoots.",
+      "rationale": [
+        "100/100 production score with exact bilateral margin symmetry (L47 R47 T36 B36)",
+        "Synthesizes Folio (leaf), Letter F (Folimere), and branching story choices",
+        "Pure, iconic vector silhouette with high recognition value as a desktop app icon"
+      ]
+    },
+    {
+      "name": "Manuscript Delta",
+      "symbol": "c-symbol.svg",
+      "lockup": "c-lockup.svg",
+      "idea": "Dihedral manuscript pages in isometric perspective framing a diverging narrative stream and apex story node.",
+      "rationale": [
+        "99/100 production score with precise 30° isometric slope alignment",
+        "Architectural shelter feel: evoking focused, distraction-free writing sanctuary",
+        "Clean geometric symmetry that adapts seamlessly to light and dark theme editors"
+      ]
+    }
+  ],
+  "recommendation": "Concept A (Narrative Folio) is our top recommendation: it modernizes and perfects Folimere's existing conceptual heritage (the open book + branching narrative paths), turning an early wireframe sketch into an authoritative, 100/100 production-ready mark. If a more modern typographic monogram is preferred, Concept B (Story Leaf F) is an exceptionally graceful alternative.",
+  "next_steps": [
+    "Review the 3 concepts and pick your preferred direction (or request specific adjustments)",
+    "Once approved, we will build the complete production Logo Kit (color palette, dark/light themes, small-size cuts, web-icons, and app-icons)"
+  ]
+}

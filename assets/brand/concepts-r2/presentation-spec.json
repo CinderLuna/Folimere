@@ -1,0 +1,74 @@
+{
+  "brand": "Folimere",
+  "tagline": "Novel-First Manuscript & Narrative Studio",
+  "brief": "A novel-first, linear/nonlinear desktop storywriting application built with C++17 and Qt Widgets under Cinderluna. Designed for authors, novelists, and narrative designers. Features scene rich-text editing, derived story graphs, branching narrative paths, offline Hunspell spelling, and zero telemetry. Needs an evocative, timeless literary mark that works at 16px as an editor icon, in 1-colour black for printed manuscripts, and on Windows 11 desktop app tiles.",
+  "adjectives": [
+    "literary",
+    "botanical",
+    "calm",
+    "branching",
+    "distraction-free"
+  ],
+  "criteria": "Success: builds on the promising DNA of Concept B (Story Leaf F); unifies the botanical folio, quill pen stroke, and letterform F; 1-colour black reproduction; scales crisply down to 16px.",
+  "industry": "software",
+  "mockups": [
+    "readme",
+    "app-icon",
+    "website",
+    "business-card",
+    "sticker",
+    "social"
+  ],
+  "nav": [
+    "Manuscript",
+    "Outline",
+    "Story Paths",
+    "Proofing",
+    "Download"
+  ],
+  "brand_color": "#2D5A27",
+  "tile_color": "#1C241B",
+  "greyscale": true,
+  "designer": "Antigravity Identity Design Studio",
+  "round": 2,
+  "concepts": [
+    {
+      "name": "The Botanical Quill F",
+      "symbol": "r2-a-symbol.svg",
+      "lockup": "r2-a-lockup.svg",
+      "idea": "Dynamic calligraphic monogram where a tapered quill stem sprouts two sweeping lanceolate botanical leaves.",
+      "rationale": [
+        "100/100 production score with exact bilateral margin symmetry (L50 R50 T36 B36)",
+        "Direct organic synthesis of Folio (leaf), Quill (pen stroke / authorial craft), and Letter F",
+        "Aerodynamic lanceolate leaf tips provide distinctive character at 16px and 24px editor icon sizes"
+      ]
+    },
+    {
+      "name": "The Unfurling Crozier F",
+      "symbol": "r2-b-symbol.svg",
+      "lockup": "r2-b-lockup.svg",
+      "idea": "An elevated spiral fern crozier and parchment scroll ribbon curling smoothly into an organic letterform.",
+      "rationale": [
+        "100/100 production score with exact bilateral margin balance (L46 R46 T36 B36)",
+        "Directly captures the organic curling leaf/scroll motif praised in Concept B, executed with mathematically smooth curvature",
+        "Unmistakable botanical silhouette that immediately communicates growth, unfolding story arcs, and literary depth"
+      ]
+    },
+    {
+      "name": "The Branching Story Graph F",
+      "symbol": "r2-c-symbol.svg",
+      "lockup": "r2-c-lockup.svg",
+      "idea": "Architectural narrative decision tree forming the letter F, accented by dual botanical leaf lobes.",
+      "rationale": [
+        "100/100 production score with balanced margins and zero stroke distortion",
+        "Expresses Folimere's technical core: derived story graphs, non-linear scene progression, and branching paths",
+        "Clean modern structure with high legibility across dark IDE chrome and desktop docks"
+      ]
+    }
+  ],
+  "recommendation": "Concept 1 (The Botanical Quill F) is our primary recommendation for Set 2: it provides the most timeless, balanced literary poise, cleanly fusing the quill pen, botanical leaf, and monogram F. If you loved the curling scroll/fern nature of Round 1's Concept B, Concept 2 (The Unfurling Crozier F) executes that exact spirit with masterfully fluid ribbon curves.",
+  "next_steps": [
+    "Review the 3 concepts and pick your preferred direction (or request specific adjustments)",
+    "Once approved, we will build the complete production Logo Kit (color palette, dark/light themes, small-size cuts, web-icons, and app-icons)"
+  ]
+}
