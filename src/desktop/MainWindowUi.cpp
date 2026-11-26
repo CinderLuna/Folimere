@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+// Copyright (C) 2026 Folimere contributors.
 #include "application/Manuscript.h"
 #include "desktop/FormattingToolbar.h"
 #include "desktop/MainWindow.h"
@@ -255,6 +257,8 @@ MainWindow::MainWindow()
 }
 MainWindow::~MainWindow()
 {
+    loading_ = true;
+    disconnect(qApp, &QApplication::focusChanged, this, nullptr);
     delete proofing_;
     proofing_ = nullptr;
 }
@@ -271,7 +275,8 @@ void MainWindow::setupUi()
     auto *brandIcon = new QLabel;
     brandIcon->setObjectName("brandIcon");
     brandIcon->setFixedSize(24, 24);
-    brandIcon->setPixmap(QApplication::windowIcon().pixmap(24, 24));
+    brandIcon->setAlignment(Qt::AlignCenter);
+    brandIcon->setPixmap(folimere::brandIcon(ThemeManager::instance().colors().accent).pixmap(20, 20));
     brandIcon->setAttribute(Qt::WA_TransparentForMouseEvents);
     top->addWidget(brandIcon);
     appMenu_ = new QMenuBar(header_);

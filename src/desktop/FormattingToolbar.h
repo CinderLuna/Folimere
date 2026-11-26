@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+// Copyright (C) 2026 Folimere contributors.
 #ifndef FOLIMERE_DESKTOP_FORMATTINGTOOLBAR_H
 #define FOLIMERE_DESKTOP_FORMATTINGTOOLBAR_H
 #include <QHash>
@@ -48,6 +50,8 @@ class FormattingToolbar : public QWidget
     void changeList(bool numbered);
     void indent(int delta);
     void clearFormatting();
+    void insertSymbol(const QString &text);
+    void wrapQuotes(const QString &open, const QString &close);
     void refreshIcons();
     QPointer<QTextEdit> editor_;
     QList<QAction *> paragraphStyles_;

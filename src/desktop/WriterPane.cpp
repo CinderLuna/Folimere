@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+// Copyright (C) 2026 Folimere contributors.
 #include "desktop/WriterPane.h"
 #include "desktop/EditorZoom.h"
 #include "desktop/ManuscriptEditor.h"
@@ -77,11 +79,14 @@ void WriterPane::closeTab(int index)
 }
 void WriterPane::openScene(const QUuid &id, const QString &title, QTextDocument *document)
 {
+    if (id.isNull() || !document)
+        return;
     for (int i = 0; i < count(); ++i)
         if (widget(i)->property("sceneId").toUuid() == id)
         {
             setCurrentIndex(i);
-            currentEditor()->setFocus();
+            if (auto *editor = currentEditor())
+                editor->setFocus();
             emit activated(id);
             return;
         }
@@ -124,18 +129,23 @@ void WriterPane::openScene(const QUuid &id, const QString &title, QTextDocument 
 }
 void WriterPane::renameScene(const QUuid &id, const QString &title)
 {
+    if (id.isNull())
+        return;
     for (int i = 0; i < count(); ++i)
         if (widget(i)->property("sceneId").toUuid() == id)
         {
             setTabText(i, title);
             widget(i)->setAccessibleName("Manuscript: " + title);
-            widget(i)->findChild<QLabel *>("heading")->setText(title);
+            if (auto *heading = widget(i)->findChild<QLabel *>("heading"))
+                heading->setText(title);
             if (auto *editor = editorAt(i))
                 editor->setAccessibleName("Manuscript: " + title);
         }
 }
 void WriterPane::removeScene(const QUuid &id)
 {
+    if (id.isNull())
+        return;
     for (int i = count() - 1; i >= 0; --i)
         if (widget(i)->property("sceneId").toUuid() == id)
         {
@@ -160,10 +170,13 @@ QTextEdit *WriterPane::editorAt(int index) const
 }
 void WriterPane::updateSceneDetails(const QUuid &id, const QString &title, const QString &breadcrumb)
 {
+    if (id.isNull())
+        return;
     renameScene(id, title);
     for (int i = 0; i < count(); ++i)
         if (widget(i)->property("sceneId").toUuid() == id)
-            widget(i)->findChild<QLabel *>("sceneBreadcrumb")->setText(breadcrumb);
+            if (auto *label = widget(i)->findChild<QLabel *>("sceneBreadcrumb"))
+                label->setText(breadcrumb);
 }
 void WriterPane::bindEditor(QTextEdit *editor)
 {

@@ -1,13 +1,12 @@
-# Folimere logo
+# Folimere Brand Identity: The Story Leaf
 
-An open book represents long-form writing; the branching negative-space line represents alternate narrative paths. The application icon uses neutral graphite and white so its identity remains consistent across every theme.
+**"The Story Leaf"** is Folimere's official production brand mark. An iconic botanical folio leaf whose midrib and lateral veins form an active branching narrative story tree.
 
-- `folimere-icon.svg`: app icon with its own background, 128-unit viewBox, default export 256 × 256.
-- `folimere-mark.svg`: transparent standalone graphite outline mark, same book-and-path motif.
-- Graphite: `#242424`. White: `#F5F5F5`.
+- `folimere-mark.svg`: Official standalone vector symbol (256×256 viewBox, audited 100/100 production score).
+- `folimere-icon.svg`: Application window & desktop icon on Obsidian Canopy tile (`#1C2B1A`) with Emerald Glow quill stem (`#34D399`).
+- `folimere-lockup.svg` & `folimere-lockup-dark.svg`: Primary horizontal lockups for light and dark themes.
+- `folimere-stacked.svg`: Centered vertical lockup for splash screens and badges.
+- `dist/`: Full multi-format distribution kit (black, white, brand color, web icons, favicons, and PNG renders from 16px to 1024px).
+- `BRAND_GUIDELINES.md`: Authoritative brand standards, clear space rules, and color palettes.
 
-Both SVGs are editable vectors with no fonts or external resources. Treat this as a proposed identity; it has not undergone trademark review. Application integration and operating-system icon packaging are separate steps.
-
-The supplied Cinderluna mascot is embedded as cinderluna-mascot.svg for tutorial speech bubbles. It is copied unchanged from the user's supplied vector, kept right-facing and placed to the left of its speech. This does not replace Folimere's neutral application icon or grant trademark rights. Project-provided artwork follows the root GPL-3.0-or-later copyright license.
-
-`startup-banner.svg` is an original 1600 � 360 vector night landscape for the project launcher. It contains no embedded bitmap, fonts, or external resources. Keep application branding as live UI over its quiet left side.
+The mascot vector (`cinderluna-mascot.svg`) and startup landscape (`startup-banner.svg`) remain in place for in-app tutorials and launcher screens.

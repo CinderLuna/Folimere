@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+// Copyright (C) 2026 Folimere contributors.
 #ifndef FOLIMERE_STORAGE_RECOVERYSTORE_H
 #define FOLIMERE_STORAGE_RECOVERYSTORE_H
 #include "story/Project.h"

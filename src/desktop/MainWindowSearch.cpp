@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+// Copyright (C) 2026 Folimere contributors.
 #include "application/Search.h"
 #include "desktop/MainWindow.h"
 #include <QAbstractItemView>
@@ -187,6 +189,8 @@ void MainWindow::openSearchHit(const QModelIndex &index)
     if (field == "Manuscript")
     {
         auto *editor = activeEditor();
+        if (!editor)
+            return;
         const auto cursor = editor->document()->find(query);
         if (!cursor.isNull())
         {

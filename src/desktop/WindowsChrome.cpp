@@ -1,4 +1,7 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+// Copyright (C) 2026 Folimere contributors.
 #include "desktop/MainWindow.h"
+#include "desktop/Theme.h"
 #include "desktop/WindowHeader.h"
 #include <QLineEdit>
 #include <QMenuBar>
@@ -103,6 +106,10 @@ bool MainWindow::nativeEvent(const QByteArray &eventType, void *message, qintptr
 {
 #if defined(Q_OS_WIN)
     const auto *msg = static_cast<MSG *>(message);
+    if (msg->message == WM_THEMECHANGED || msg->message == WM_SETTINGCHANGE)
+    {
+        ThemeManager::instance().refresh();
+    }
     if (extendedHeader_ && !isFullScreen() && header_ && header_->maximizeButton())
     {
         auto *maximize = header_->maximizeButton();

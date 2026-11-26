@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+// Copyright (C) 2026 Folimere contributors.
 #include "application/Proofing.h"
 #include "storage/FileLimits.h"
 #include <QDir>
@@ -35,7 +37,10 @@ bool validDictionary(const QByteArray &affixes, const QByteArray &dictionary, QS
     const auto header = wordText.section('\n', 0, 0).trimmed();
     const auto count = header.toULongLong(&countOk);
     if (affixDecoder.hasError() || wordDecoder.hasError() ||
-        !QRegularExpression("(?m)^SET[ \\t]+UTF-8[ \\t]*\\r?$").match(affixText).hasMatch() ||
+        !QRegularExpression("(?m)^SET[ \\t]+UTF-8[ \\t]*\\r?$",
+                            QRegularExpression::CaseInsensitiveOption)
+             .match(affixText)
+             .hasMatch() ||
         !QRegularExpression("\\A[0-9]+\\z").match(header).hasMatch() || !countOk || count == 0 ||
         count > 10000000 || count > quint64(dictionary.size()))
     {
@@ -81,9 +86,11 @@ QString ProofingEngine::languageName(const QString &code)
 bool ProofingEngine::installDictionary(const QString &aff, const QString &dic, QString &error)
 {
     error.clear();
-    const auto code = QFileInfo(aff).completeBaseName();
-    if (!validLanguageCode(code) || QFileInfo(dic).completeBaseName() != code ||
-        languages().contains(code, Qt::CaseInsensitive))
+    const QFileInfo affInfo(aff), dicInfo(dic);
+    const auto code = affInfo.completeBaseName();
+    if (affInfo.suffix().compare("aff", Qt::CaseInsensitive) != 0 ||
+        dicInfo.suffix().compare("dic", Qt::CaseInsensitive) != 0 || !validLanguageCode(code) ||
+        dicInfo.completeBaseName() != code || languages().contains(code, Qt::CaseInsensitive))
     {
         error = "Choose matching .aff/.dic filenames with a new language code (for example fr_FR). Installed "
                 "dictionaries are not overwritten.";
@@ -149,9 +156,12 @@ bool ProofingEngine::load(const QString &language, QString &error)
     if (language == "en_US" || language == "en_GB")
     {
         if (!temporary_)
-            temporary_ = std::make_unique<QTemporaryDir>(
-                QSettings().value("proofing/temporaryDirectory", QDir::tempPath()).toString() +
-                "/folimere-proofing-XXXXXX");
+        {
+            const auto configuredTemp =
+                QSettings().value("proofing/temporaryDirectory", QDir::tempPath()).toString().trimmed();
+            const auto tempRoot = configuredTemp.isEmpty() ? QDir::tempPath() : configuredTemp;
+            temporary_ = std::make_unique<QTemporaryDir>(tempRoot + "/folimere-proofing-XXXXXX");
+        }
         if (!temporary_->isValid())
         {
             error = "Unable to prepare the bundled dictionary.";
@@ -163,7 +173,8 @@ bool ProofingEngine::load(const QString &language, QString &error)
             if (QFile::exists(base + extension))
                 continue;
             QFile source(":/proofing/" + language + extension);
-            QFile target(base + extension);
+            QSaveFile target(base + extension);
+            target.setDirectWriteFallback(false);
             if (!source.open(QIODevice::ReadOnly) || !target.open(QIODevice::WriteOnly))
             {
                 error = "Unable to prepare the bundled dictionary: " + source.errorString() + " / " +
@@ -171,12 +182,11 @@ bool ProofingEngine::load(const QString &language, QString &error)
                 return false;
             }
             const auto bytes = source.readAll();
-            if (target.write(bytes) != bytes.size())
+            if (target.write(bytes) != bytes.size() || !target.commit())
             {
                 error = target.errorString();
                 return false;
             }
-            target.close();
         }
     }
 #ifdef Q_OS_WIN

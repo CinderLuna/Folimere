@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+// Copyright (C) 2026 Folimere contributors.
 #include "desktop/CharacterEditor.h"
 #include "desktop/FormattingToolbar.h"
 #include "desktop/MainWindow.h"
@@ -122,7 +124,8 @@ void MainWindow::showTutorialGuide(int step)
             auto *profile = qobject_cast<CharacterEditor *>(characterTabs_->currentWidget());
             if (!profile || !project_.character(profile->characterId()))
                 openCharacter(project_.characters.first().id);
-            target = characterTabs_->currentWidget()->findChild<QPushButton *>("linkCharacterScenes");
+            if (auto *current = characterTabs_->currentWidget())
+                target = current->findChild<QPushButton *>("linkCharacterScenes");
             for (auto *parent = target ? target->parentWidget() : nullptr; parent;
                  parent = parent->parentWidget())
                 if (auto *scroll = qobject_cast<QScrollArea *>(parent))

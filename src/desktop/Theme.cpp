@@ -1,16 +1,26 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+// Copyright (C) 2026 Folimere contributors.
 #include "desktop/Theme.h"
 #include <QApplication>
+#include <QEvent>
 #include <QScopedValueRollback>
 #include <QSettings>
 #include <QStyleHints>
+#if defined(Q_OS_WIN)
+#include <windows.h>
+#endif
 
 namespace folimere
 {
 QList<QPair<QString, ColorTheme>> availableThemes()
 {
-    return {{"Olive", ColorTheme::Olive},         {"Forest", ColorTheme::Forest},
-            {"Parchment", ColorTheme::Parchment}, {"Slate", ColorTheme::Slate},
-            {"Aubergine", ColorTheme::Aubergine}, {"Rosewood", ColorTheme::Rosewood}};
+    return {{"Olive", ColorTheme::Olive},
+            {"Forest", ColorTheme::Forest},
+            {"Parchment", ColorTheme::Parchment},
+            {"Slate", ColorTheme::Slate},
+            {"Aubergine", ColorTheme::Aubergine},
+            {"Rosewood", ColorTheme::Rosewood},
+            {"High Contrast", ColorTheme::HighContrast}};
 }
 ThemeColors themeColors(ColorTheme theme, bool dark)
 {
@@ -51,6 +61,18 @@ ThemeColors themeColors(ColorTheme theme, bool dark)
                                "#5B4445", "#DCA7AA", "#513638", "#FBECE8"}
                  : ThemeColors{"#FCF8F5", "#F3EBE7", "#EEE2DE", "#3D292B", "#795F61",
                                "#D5BFBB", "#914F58", "#EEDADD", "#703C44"};
+        break;
+    case ColorTheme::HighContrast:
+        c.highContrast = true;
+        c.background = dark ? QColor("#000000") : QColor("#FFFFFF");
+        c.panel = dark ? QColor("#000000") : QColor("#FFFFFF");
+        c.chrome = dark ? QColor("#000000") : QColor("#FFFFFF");
+        c.text = dark ? QColor("#FFFFFF") : QColor("#000000");
+        c.muted = dark ? QColor("#00FF00") : QColor("#595959");
+        c.border = dark ? QColor("#FFFFFF") : QColor("#000000");
+        c.accent = dark ? QColor("#1AEBFF") : QColor("#0000EE");
+        c.selection = dark ? QColor("#1AEBFF") : QColor("#000080");
+        c.selectedText = dark ? QColor("#000000") : QColor("#FFFFFF");
         break;
     case ColorTheme::Olive:
     case ColorTheme::Forest:
@@ -155,6 +177,25 @@ QString ThemeColors::stylesheet() const
       QAbstractItemView#searchResults { background:$panel; color:$text; border:1px solid $border; selection-background-color:$selection; selection-color:$selectedText; }
       QToolTip { background:$panel; color:$text; border:1px solid $border; }
     )";
+    if (highContrast)
+    {
+        css += R"(
+          QToolButton { border:1px solid $border; background:$panel; color:$text; }
+          QToolButton:hover { background:$selection; color:$selectedText; border:1px solid $accent; }
+          QToolButton:focus,QPushButton:focus { border:2px solid $accent; outline:2px solid $accent; }
+          QLineEdit:focus,QPlainTextEdit:focus,QComboBox:focus,QTextEdit:focus { border:2px solid $accent; }
+          QTreeWidget,QListWidget { border:1px solid $border; }
+          QTreeWidget::item:selected,QListWidget::item:selected { background:$selection; color:$selectedText; border:1px solid $accent; }
+          QTreeWidget::item:focus,QListWidget::item:focus { border:2px solid $accent; }
+          QTabBar::tab { border:1px solid $border; }
+          QTabBar::tab:selected { background:$selection; color:$selectedText; border:2px solid $accent; }
+          QSplitter::handle { background:$border; width:2px; height:2px; }
+          QTextEdit#manuscriptEditor { border:1px solid $border; }
+          QStatusBar QPushButton { border:1px solid $border; }
+          QStatusBar QPushButton:focus { border:2px solid $accent; }
+          QFrame#titleMenuSeparator { background:$border; width:2px; }
+        )";
+    }
     const QList<QPair<QString, QColor>> values{{"selectedText", selectedText},
                                                {"background", background},
                                                {"selection", selection},
@@ -173,12 +214,77 @@ ThemeManager &ThemeManager::instance()
     static auto *manager = new ThemeManager(qApp);
     return *manager;
 }
+bool ThemeManager::isSystemHighContrast()
+{
+#if defined(Q_OS_WIN)
+    HIGHCONTRASTW hc{};
+    hc.cbSize = sizeof(HIGHCONTRASTW);
+    if (SystemParametersInfoW(SPI_GETHIGHCONTRAST, sizeof(HIGHCONTRASTW), &hc, 0))
+        return (hc.dwFlags & HCF_HIGHCONTRASTON) != 0;
+#endif
+    return false;
+}
+bool ThemeManager::isHighContrast() const
+{
+    if (forcedHighContrast_.has_value())
+        return *forcedHighContrast_;
+    if (theme_ == ColorTheme::HighContrast)
+        return true;
+    if (appearance_ == Appearance::System && isSystemHighContrast())
+        return true;
+    return false;
+}
+void ThemeManager::setHighContrastOverride(std::optional<bool> enabled)
+{
+    forcedHighContrast_ = enabled;
+    refresh();
+}
+bool ThemeManager::eventFilter(QObject *watched, QEvent *event)
+{
+    if (event->type() == QEvent::ApplicationPaletteChange || event->type() == QEvent::ThemeChange)
+    {
+        if (!refreshing_)
+            refresh();
+    }
+    return QObject::eventFilter(watched, event);
+}
+ThemeColors ThemeManager::colors() const
+{
+    if (isHighContrast())
+    {
+#if defined(Q_OS_WIN)
+        if (isSystemHighContrast() && !forcedHighContrast_.value_or(false))
+        {
+            auto fromRef = [](COLORREF cr)
+            { return QColor(GetRValue(cr), GetGValue(cr), GetBValue(cr)); };
+            ThemeColors c;
+            c.highContrast = true;
+            c.background = fromRef(GetSysColor(COLOR_WINDOW));
+            c.panel = fromRef(GetSysColor(COLOR_WINDOW));
+            c.chrome = fromRef(GetSysColor(COLOR_BTNFACE));
+            c.text = fromRef(GetSysColor(COLOR_WINDOWTEXT));
+            c.border = fromRef(GetSysColor(COLOR_WINDOWTEXT));
+            c.accent = fromRef(GetSysColor(COLOR_HOTLIGHT));
+            if (!c.accent.isValid() || c.accent == c.background)
+                c.accent = fromRef(GetSysColor(COLOR_HIGHLIGHT));
+            c.selection = fromRef(GetSysColor(COLOR_HIGHLIGHT));
+            c.selectedText = fromRef(GetSysColor(COLOR_HIGHLIGHTTEXT));
+            c.muted = fromRef(GetSysColor(COLOR_GRAYTEXT));
+            return c;
+        }
+#endif
+        return themeColors(ColorTheme::HighContrast, dark_);
+    }
+    return themeColors(theme_, dark_);
+}
 ThemeManager::ThemeManager(QObject *parent) : QObject(parent)
 {
+    if (parent)
+        parent->installEventFilter(this);
     connect(QGuiApplication::styleHints(), &QStyleHints::colorSchemeChanged, this,
             [this]
             {
-                if (appearance_ == Appearance::System && !refreshing_)
+                if ((appearance_ == Appearance::System || isHighContrast()) && !refreshing_)
                     refresh();
             });
     reload();
@@ -223,8 +329,28 @@ void ThemeManager::refresh()
     else
         hints->setColorScheme(appearance_ == Appearance::Dark ? Qt::ColorScheme::Dark
                                                               : Qt::ColorScheme::Light);
-    dark_ = appearance_ == Appearance::Dark ||
-            (appearance_ == Appearance::System && hints->colorScheme() == Qt::ColorScheme::Dark);
+    if (isHighContrast())
+    {
+#if defined(Q_OS_WIN)
+        if (isSystemHighContrast() && !forcedHighContrast_.value_or(false))
+        {
+            const auto bg = QColor(GetRValue(GetSysColor(COLOR_WINDOW)),
+                                   GetGValue(GetSysColor(COLOR_WINDOW)),
+                                   GetBValue(GetSysColor(COLOR_WINDOW)));
+            dark_ = bg.lightnessF() < 0.5;
+        }
+        else
+#endif
+        {
+            dark_ = appearance_ == Appearance::Dark ||
+                    (appearance_ == Appearance::System && hints->colorScheme() == Qt::ColorScheme::Dark);
+        }
+    }
+    else
+    {
+        dark_ = appearance_ == Appearance::Dark ||
+                (appearance_ == Appearance::System && hints->colorScheme() == Qt::ColorScheme::Dark);
+    }
     QApplication::setPalette(colors().palette());
     emit changed();
 }

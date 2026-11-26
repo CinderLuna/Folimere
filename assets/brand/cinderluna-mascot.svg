@@ -1,30 +1,95 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640" role="img" aria-labelledby="title desc">
-<title id="title">Stargazer character logo</title>
-<desc id="desc">A whimsical butter-yellow crescent character wearing a lavender sleeve, with a crooked smile and a golden star dangling from its long pointed tip.</desc>
-<g stroke="#39334D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-<!-- A tiny oversized sleeve gives the character its handmade personality. -->
-<path d="M228 397 166 449 187 530 259 530 285 444Z" fill="#ADA0D0"/>
-<path d="m175 482 17 48h61l9-29" fill="#8879B0" stroke="none"/>
-<path d="m166 449 21 81h72l26-86" fill="none"/>
-<path d="m188 454 34 19 44-21" fill="none" stroke-width="4"/>
-<path d="M282 445Q309 467 298 511" fill="none"/>
-<!-- Preserve the sketch's tall, asymmetric, almost wizard-like crescent. -->
-<path d="M392 83C336 119 277 153 250 201L217 267C197 301 203 360 226 394C251 423 288 443 323 475C357 505 393 518 447 526C392 494 365 481 355 422C346 368 331 346 317 313C304 284 315 264 324 250L325 212C322 177 359 131 392 83Z" fill="#F8E6AD"/>
-<!-- A narrow golden edge follows the original silhouette. -->
-<path d="M392 83C336 119 277 153 250 201L217 267C197 301 203 360 226 394C251 423 288 443 323 475C357 505 393 518 447 526C383 510 347 487 317 454C278 417 239 397 226 356C210 306 227 268 250 224C281 163 337 128 392 83Z" fill="#E6BE6C" stroke="none"/>
-<path d="M392 83C336 119 277 153 250 201L217 267C197 301 203 360 226 394C251 423 288 443 323 475C357 505 393 518 447 526C392 494 365 481 355 422C346 368 331 346 317 313C304 284 315 264 324 250L325 212C322 177 359 131 392 83Z" fill="none"/>
-<path d="M207 327Q204 343 188 346M351 408Q355 432 355 451" fill="none"/>
-<!-- Tiny oval eyes and an off-center smile retain the drawing's expression. -->
-<ellipse cx="259" cy="259" rx="7" ry="5" fill="#39334D" stroke="none"/>
-<ellipse cx="299" cy="256" rx="7" ry="5" fill="#39334D" stroke="none"/>
-<path d="m246 239 10-3M293 234l10 2" fill="none" stroke-width="3"/>
-<g fill="#D99288" stroke="none"><ellipse cx="242" cy="280" rx="11" ry="6"/><ellipse cx="303" cy="278" rx="9" ry="5"/></g>
-<path d="M271 367Q293 373 307 371Q318 370 323 361" fill="none" stroke-width="5"/>
-<!-- The star hangs on a slightly bowed thread, like a fishing lure. -->
-<path d="M392 83Q385 139 391 182" fill="none" stroke-width="3.5"/>
-<path d="m391 176 7 15 17 2-13 12 3 17-15-9-16 8 4-17-12-13 18-1Z" fill="#EABC58" stroke-width="4.5"/>
-<path d="m391 188 2 9 10 1-10 4-3 9-1-11-9-4 10 1Z" fill="#FFF5CC" stroke="none"/>
-<!-- One embroidered star links the sleeve to the hanging charm. -->
-<path d="m220 488 3 7 8 1-6 5 1 8-6-4-7 4 2-8-6-5 8-1Z" fill="#F8E6AD" stroke-width="2.5"/>
-</g>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 288.95 454">
+  <!-- Generator: Adobe Illustrator 30.6.0, SVG Export Plug-In . SVG Version: 2.1.4 Build 109)  -->
+  <defs>
+    <style>
+      .st0, .st1, .st2, .st3, .st4, .st5, .st6, .st7, .st8 {
+        stroke: #39334d;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .st0, .st2, .st4 {
+        stroke-width: 6px;
+      }
+
+      .st0, .st8 {
+        fill: #f8e6ad;
+      }
+
+      .st9 {
+        fill: #39334d;
+      }
+
+      .st10 {
+        fill: #fff5cc;
+      }
+
+      .st11 {
+        fill: #8879b0;
+      }
+
+      .st1 {
+        fill: #eabc58;
+        stroke-width: 4.5px;
+      }
+
+      .st2 {
+        fill: #ada0d0;
+      }
+
+      .st3 {
+        stroke-width: 3px;
+      }
+
+      .st3, .st4, .st5, .st6, .st7 {
+        fill: none;
+      }
+
+      .st12 {
+        fill: #e6be6c;
+      }
+
+      .st5 {
+        stroke-width: 4px;
+      }
+
+      .st6 {
+        stroke-width: 3.5px;
+      }
+
+      .st7 {
+        stroke-width: 5px;
+      }
+
+      .st8 {
+        stroke-width: 2.5px;
+      }
+
+      .st13 {
+        fill: #d99288;
+      }
+    </style>
+  </defs>
+  <path class="st2" d="M65,317L3,369l21,81h72l26-86-57-47Z"/>
+  <path class="st11" d="M12,402l17,48h61l9-29"/>
+  <path class="st4" d="M3,369l21,81h72l26-86"/>
+  <path class="st5" d="M25,374l34,19,44-21"/>
+  <path class="st4" d="M119,365c18,14.67,23.33,36.67,16,66"/>
+  <path class="st0" d="M230.95,8c-56,36-115,70-142,118l-33,66c-20,34-14,93,9,127,25,29,62,49,97,81,34,30,70,43,124,51-55-32-82-45-92-104-9-54-24-76-38-109-13-29-2-49,7-63l1-38c-3-35,34-81,67-129Z"/>
+  <path class="st12" d="M229,3c-56,36-115,70-142,118l-33,66c-20,34-14,93,9,127,25,29,62,49,97,81,34,30,70,43,124,51-64-16-100-39-130-72-39-37-78-57-91-98-16-50,1-88,24-132C118,83,174,48,229,3Z"/>
+  <path class="st4" d="M229,3c-56,36-115,70-142,118l-33,66c-20,34-14,93,9,127,25,29,62,49,97,81,34,30,70,43,124,51-55-32-82-45-92-104-9-54-24-76-38-109-13-29-2-49,7-63l1-38c-3-35,34-81,67-129Z"/>
+  <ellipse class="st9" cx="96" cy="179" rx="7" ry="5"/>
+  <ellipse class="st9" cx="136" cy="176" rx="7" ry="5"/>
+  <path class="st3" d="M83,159l10-3M130,154l10,2"/>
+  <g>
+    <ellipse class="st13" cx="79" cy="200" rx="11" ry="6"/>
+    <ellipse class="st13" cx="140" cy="198" rx="9" ry="5"/>
+  </g>
+  <path class="st7" d="M108,287c14.67,4,26.67,5.33,36,4,7.33-.67,12.67-4,16-10"/>
+  <path class="st6" d="M229,3c-4.67,37.33-5,70.33-1,99"/>
+  <path class="st1" d="M228,96l7,15,17,2-13,12,3,17-15-9-16,8,4-17-12-13,18-1,7-14Z"/>
+  <path class="st10" d="M228,108l2,9,10,1-10,4-3,9-1-11-9-4,10,1,1-9Z"/>
+  <path class="st8" d="M57,408l3,7,8,1-6,5,1,8-6-4-7,4,2-8-6-5,8-1,3-7Z"/>
+  <path class="st4" d="M166.84,434.34c4.01-12.2,3.4-19.82-1.95-31.68"/>
 </svg>

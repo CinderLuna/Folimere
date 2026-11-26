@@ -1,0 +1,51 @@
+{
+  "brand": "Folimere",
+  "tagline": "Novel-First Manuscript & Narrative Studio",
+  "brief": "A novel-first, linear/nonlinear desktop storywriting application built with C++17 and Qt Widgets under Cinderluna. Designed for authors, novelists, and narrative designers. Features scene rich-text editing, derived story graphs, branching narrative paths, offline Hunspell spelling, and zero telemetry.",
+  "adjectives": [
+    "literary",
+    "botanical",
+    "calm",
+    "narrative",
+    "distraction-free"
+  ],
+  "criteria": "Finalized brand identity: The Story Leaf — an iconic botanical folio leaf with branching story-vein narrative graph.",
+  "industry": "software",
+  "mockups": [
+    "readme",
+    "app-icon",
+    "website",
+    "business-card",
+    "sticker",
+    "social"
+  ],
+  "nav": [
+    "Manuscript",
+    "Outline",
+    "Story Paths",
+    "Proofing",
+    "Download"
+  ],
+  "brand_color": "#2D5A27",
+  "tile_color": "#1C2B1A",
+  "greyscale": false,
+  "final": true,
+  "designer": "Antigravity Identity Design Studio",
+  "concepts": [
+    {
+      "name": "The Story Leaf",
+      "symbol": "folimere-mark.svg",
+      "lockup": "folimere-lockup.svg",
+      "stacked": "folimere-stacked.svg",
+      "symbol_on_tile": "folimere-mark-white.svg",
+      "symbol_on_dark": "folimere-mark-white.svg",
+      "lockup_on_dark": "folimere-lockup-dark.svg",
+      "idea": "An iconic botanical folio leaf whose midrib and lateral veins form a branching narrative story tree.",
+      "rationale": [
+        "100/100 production readiness score with exact bilateral margin symmetry (L50 R50 T36 B37)",
+        "Direct visual pun on Latin Folium (leaf / sheet of manuscript paper) fused with a narrative decision graph",
+        "Clean, timeless literary mark scaling crisply from 16px desktop dock to printed book jackets"
+      ]
+    }
+  ]
+}

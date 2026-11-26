@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+// Copyright (C) 2026 Folimere contributors.
 #ifndef FOLIMERE_STORY_CHARACTER_H
 #define FOLIMERE_STORY_CHARACTER_H
 #include <QString>

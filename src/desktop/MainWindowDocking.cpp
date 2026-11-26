@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+// Copyright (C) 2026 Folimere contributors.
 #include "desktop/MainWindow.h"
 #include "desktop/WriterPane.h"
 #include <QScopedValueRollback>
@@ -47,9 +49,13 @@ void MainWindow::dockDocumentTab(WriterPane *source, QWidget *page, WriterPane *
             if (newSplit && source->count() == 1)
             {
                 // A sole tab opens a second view; it never leaves an empty pane.
-                auto *doc = source->currentEditor()->document();
+                auto *editor = source->editorAt(source->indexOf(page));
+                const auto *scene = project_.scene(id);
+                if (!editor || !scene)
+                    return;
+                auto *doc = editor->document();
                 const auto font = doc->defaultFont();
-                destination->openScene(id, project_.scene(id)->title, doc);
+                destination->openScene(id, scene->title, doc);
                 if (doc->defaultFont() != font)
                     doc->setDefaultFont(font);
             }

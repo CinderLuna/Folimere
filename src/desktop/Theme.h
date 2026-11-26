@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+// Copyright (C) 2026 Folimere contributors.
 #ifndef FOLIMERE_DESKTOP_THEME_H
 #define FOLIMERE_DESKTOP_THEME_H
 #include <QColor>
@@ -6,6 +8,7 @@
 #include <QPair>
 #include <QPalette>
 #include <QString>
+#include <optional>
 namespace folimere
 {
 enum class ColorTheme
@@ -15,7 +18,8 @@ enum class ColorTheme
     Parchment,
     Slate,
     Aubergine,
-    Rosewood
+    Rosewood,
+    HighContrast
 };
 enum class Appearance
 {
@@ -26,6 +30,7 @@ enum class Appearance
 struct ThemeColors
 {
     QColor background, panel, chrome, text, muted, border, accent, selection, selectedText;
+    bool highContrast = false;
     QPalette palette() const;
     QString stylesheet() const;
 };
@@ -48,20 +53,24 @@ class ThemeManager : public QObject
     {
         return dark_;
     }
-    ThemeColors colors() const
-    {
-        return themeColors(theme_, dark_);
-    }
+    bool isHighContrast() const;
+    static bool isSystemHighContrast();
+    void setHighContrastOverride(std::optional<bool> enabled);
+    ThemeColors colors() const;
     bool setPreferences(ColorTheme theme, Appearance appearance);
     void reload();
+    void refresh();
   signals:
     void changed();
 
+  protected:
+    bool eventFilter(QObject *watched, QEvent *event) override;
+
   private:
     explicit ThemeManager(QObject *parent);
-    void refresh();
     ColorTheme theme_ = ColorTheme::Slate;
     Appearance appearance_ = Appearance::System;
+    std::optional<bool> forcedHighContrast_;
     bool dark_ = false, refreshing_ = false;
 };
 } // namespace folimere

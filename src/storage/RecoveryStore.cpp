@@ -1,6 +1,9 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+// Copyright (C) 2026 Folimere contributors.
 #include "storage/RecoveryStore.h"
 #include "storage/ProjectStore.h"
 #include <QDir>
+#include <QFileInfo>
 #include <QLockFile>
 #include <QSet>
 #include <QSettings>
@@ -38,6 +41,7 @@ QStringList RecoveryStore::available(const QString &directory)
 }
 bool RecoveryStore::save(const QString &path, const Project &project, QString &error)
 {
+    QDir().mkpath(QFileInfo(path).absolutePath());
     return ProjectStore::save(path, project, ProjectStore::digest(path), error);
 }
 bool RecoveryStore::load(const QString &path, Project &project, QString &error, bool *previous)

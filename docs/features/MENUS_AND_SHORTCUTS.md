@@ -84,7 +84,7 @@ Project → Manage chapters… provides explicit all-path chapter reorder/remova
 | Guided tutorial | Resumes the 11-step Cinderluna spotlight tour, with Back/Next/Try it/Close. Controls remain interactive and modals pause the overlay. |
 | Tutorial checklist | Reopens seven self-marked tasks for the practice project; if not in tutorial, opens/resumes it first. |
 | Start a fresh tutorial… | Confirms, creates a new practice file and empty checklist; retains previous practice file and handles unsaved current work. |
-| About Folimere… | App/Qt build/runtime version, ABI/platform, exercised kit boundary and embedded Fluent MIT notice. GPL-3.0-or-later application notice and full License tab; binary release qualification remains pending. |
+| About Folimere… | App/Qt build/runtime version, ABI/platform, exercised kit boundary and embedded Fluent MIT notice. LGPL-3.0-or-later application notice and full License tab; binary release qualification remains pending. |
 
 Help is available offline. No update/issue submission or shortcut-customization UI is provided. Recent projects belong to the launcher. Tutorial progress is outside manuscript files. See [manual acceptance](../VALIDATION.md#physical-acceptance).
 

@@ -57,21 +57,22 @@ Generated builds, measurements, personal projects/backups, local editor settings
 `.clangd` and compilation databases stay out of Git. Review `git status --short` and
 `.gitignore` before staging. Recreate synthetic projects with the fixture generators;
 do not publish locally edited manuscripts. `.gitattributes` preserves vendored bytes.
-Folimere uses GPL-3.0-or-later; retain [dependency notices](THIRD_PARTY_NOTICES.md).
+Folimere uses LGPL-3.0-or-later; retain [dependency notices](THIRD_PARTY_NOTICES.md).
 
 ## License
 
 Copyright (C) 2026 Folimere contributors.
 
 Folimere is free software: you can redistribute it and/or modify it under the terms
-of the GNU General Public License as published by the Free Software Foundation,
+of the GNU Lesser General Public License as published by the Free Software Foundation,
 either version 3 of the License, or (at your option) any later version.
 
 Folimere is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY;
 without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR
-PURPOSE. See [LICENSE](LICENSE) for the complete terms.
+PURPOSE. See [LICENSE](LICENSE) ([COPYING.LESSER](COPYING.LESSER)) and [COPYING](COPYING)
+for the complete terms.
 
-SPDX identifier: **GPL-3.0-or-later**. Unless otherwise identified, this covers Folimere's
+SPDX identifier: **LGPL-3.0-or-later**. Unless otherwise identified, this covers Folimere's
 original source, build/test tooling, documentation and original project assets.
 Third-party components retain their own licenses and notices; see
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). No trademark rights or endorsement
@@ -79,3 +80,9 @@ are granted in the Folimere or Cinderluna names and marks.
 
 The license applies to the software, not to the stories you write with it. You retain
 control of your original manuscripts and exports.
+
+## Contributing
+
+Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md),
+[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [CHANGELOG.md](CHANGELOG.md), and
+[SECURITY.md](SECURITY.md).

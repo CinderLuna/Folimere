@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+// Copyright (C) 2026 Folimere contributors.
 #include "desktop/MainWindow.h"
 #include "application/Manuscript.h"
 #include "desktop/EditorZoom.h"
@@ -115,7 +117,8 @@ void MainWindow::setupMenus()
     connect(escape, &QShortcut::activated, this,
             [this]
             {
-                if (isFullScreen())
+                if (isFullScreen() && !QApplication::activePopupWidget() &&
+                    !(searchCompleter_ && searchCompleter_->popup()->isVisible()))
                     toggleFullScreen();
             });
     view->addAction("Write", this, [this] { setView(0); });

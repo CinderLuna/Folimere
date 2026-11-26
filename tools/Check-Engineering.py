@@ -28,7 +28,10 @@ def main():
         if b"\r" in data or b"\t" in data:
             failures.append(f"{relative}: use LF and spaces")
         if path.suffix == ".h" and "src" == relative.parts[0]:
-            if not text.startswith("#ifndef FOLIMERE_"):
+            code_start = "\n".join(
+                line for line in text.splitlines() if not line.startswith("//")
+            ).lstrip()
+            if not code_start.startswith("#ifndef FOLIMERE_"):
                 failures.append(f"{relative}: missing project include guard")
         # These expressions check source tokens, not comments or string literals.
         tokens = re.sub(

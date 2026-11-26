@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+// Copyright (C) 2026 Folimere contributors.
 #include "desktop/UiIcons.h"
 #include "desktop/Theme.h"
 #include <QBuffer>
@@ -14,6 +16,7 @@
 static void registerToolbarIcons()
 {
     Q_INIT_RESOURCE(toolbar_icons);
+    Q_INIT_RESOURCE(launcher_art);
 }
 static void initializeToolbarIcons()
 {
@@ -28,6 +31,27 @@ namespace folimere
 {
 namespace
 {
+QIcon tintedSvgIcon(const QString &resourcePath, const QColor &color)
+{
+    const QIcon source(resourcePath);
+    QIcon result;
+    for (const int size : {16, 20, 24, 32, 40, 48, 64})
+    {
+        for (const int scale : {1, 2})
+        {
+            auto pixmap = source.pixmap(size * scale, size * scale);
+            if (pixmap.isNull())
+                continue;
+            pixmap.setDevicePixelRatio(scale);
+            QPainter painter(&pixmap);
+            painter.setCompositionMode(QPainter::CompositionMode_SourceIn);
+            painter.fillRect(QRect(0, 0, size, size), color);
+            painter.end();
+            result.addPixmap(pixmap);
+        }
+    }
+    return result;
+}
 class TabScrollIcons final : public QObject
 {
     Q_OBJECT
@@ -118,18 +142,17 @@ QIcon uiIcon(const QString &name, const QColor &color)
         return true;
     }();
     Q_UNUSED(initialized);
-    const QIcon source(":/icons/fluent/" + name + ".svg");
-    QIcon result;
-    for (const int size : {16, 20, 24, 32, 40, 48, 64})
+    return tintedSvgIcon(":/icons/fluent/" + name + ".svg", color);
+}
+QIcon brandIcon(const QColor &color)
+{
+    static const bool initialized = []
     {
-        auto pixmap = source.pixmap(size, size);
-        QPainter painter(&pixmap);
-        painter.setCompositionMode(QPainter::CompositionMode_SourceIn);
-        painter.fillRect(pixmap.rect(), color);
-        painter.end();
-        result.addPixmap(pixmap);
-    }
-    return result;
+        initializeToolbarIcons();
+        return true;
+    }();
+    Q_UNUSED(initialized);
+    return tintedSvgIcon(":/brand/folimere-mark.svg", color);
 }
 QIcon uiColorIcon(const QString &name, const QColor &foreground, const QColor &selected)
 {

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+// Copyright (C) 2026 Folimere contributors.
 #include "desktop/FormattingToolbar.h"
 #include "desktop/MainWindow.h"
 #include "desktop/PathsView.h"
@@ -156,6 +158,8 @@ void MainWindow::applyTheme()
         zoomReset_->ensurePolished();
         zoomReset_->setFixedWidth(qMax(58, zoomReset_->fontMetrics().horizontalAdvance("200%") + 20));
     }
+    if (auto *brand = findChild<QLabel *>("brandIcon"))
+        brand->setPixmap(folimere::brandIcon(colors.accent).pixmap(20, 20));
     inspectorCollapse_->setIcon(
         uiIcon(!inspectorExpanded_ ? "chevron_left" : "chevron_right", colors.accent));
     formatting_->setInspectorExpanded(inspectorExpanded_);

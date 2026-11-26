@@ -1,6 +1,7 @@
 #include "application/ProjectLibrary.h"
 #include "desktop/MainWindow.h"
 #include "desktop/ProjectLauncher.h"
+#include "desktop/Theme.h"
 #include "desktop/TutorialCoach.h"
 #include "desktop/WriterPane.h"
 #include <QAccessible>
@@ -13,6 +14,7 @@
 #include <QLabel>
 #include <QLineEdit>
 #include <QListWidget>
+#include <cmath>
 #include <QPlainTextEdit>
 #include <QPushButton>
 #include <QScreen>
@@ -404,6 +406,83 @@ class AccessibilityTests : public QObject
         closeInterface->actionInterface()->doAction(QAccessibleActionInterface::pressAction());
         QTRY_VERIFY(!coach.isRunning());
         QVERIFY(interface->state().invisible);
+    }
+    void highContrastContrastRatios()
+    {
+        const auto luminance = [](const QColor &c)
+        {
+            auto linear = [](double x)
+            { return x <= 0.04045 ? x / 12.92 : std::pow((x + 0.055) / 1.055, 2.4); };
+            return 0.2126 * linear(c.redF()) + 0.7152 * linear(c.greenF()) + 0.0722 * linear(c.blueF());
+        };
+        const auto contrast = [&](QColor a, QColor b)
+        {
+            const auto x = luminance(a), y = luminance(b);
+            return (qMax(x, y) + 0.05) / (qMin(x, y) + 0.05);
+        };
+        for (bool dark : {false, true})
+        {
+            const auto colors = folimere::themeColors(folimere::ColorTheme::HighContrast, dark);
+            QVERIFY(colors.highContrast);
+            QVERIFY2(contrast(colors.text, colors.background) >= 7.0, "High contrast text fails WCAG AAA");
+            QVERIFY(contrast(colors.selectedText, colors.selection) >= 4.5);
+            QVERIFY(contrast(colors.accent, colors.background) >= 4.5);
+            QVERIFY(contrast(colors.muted, colors.background) >= 4.5);
+        }
+    }
+    void highContrastDetectionAndPreferences()
+    {
+        auto &manager = folimere::ThemeManager::instance();
+        const auto originalTheme = manager.theme();
+        const auto originalAppearance = manager.appearance();
+
+        bool found = false;
+        for (const auto &entry : folimere::availableThemes())
+            if (entry.second == folimere::ColorTheme::HighContrast)
+                found = true;
+        QVERIFY(found);
+
+        QVERIFY(manager.setPreferences(folimere::ColorTheme::HighContrast, folimere::Appearance::Dark));
+        QVERIFY(manager.isHighContrast());
+        QVERIFY(manager.colors().highContrast);
+        QVERIFY(manager.isDark());
+
+        manager.reload();
+        QCOMPARE(manager.theme(), folimere::ColorTheme::HighContrast);
+        QVERIFY(manager.isHighContrast());
+
+        manager.setPreferences(folimere::ColorTheme::Slate, folimere::Appearance::Light);
+        QVERIFY(!manager.isHighContrast());
+        manager.setHighContrastOverride(true);
+        QVERIFY(manager.isHighContrast());
+        QVERIFY(manager.colors().highContrast);
+        manager.setHighContrastOverride(false);
+        QVERIFY(!manager.isHighContrast());
+        manager.setHighContrastOverride(std::nullopt);
+
+        manager.setPreferences(originalTheme, originalAppearance);
+    }
+    void highContrastStylesheetBordersAndFocus()
+    {
+        auto &manager = folimere::ThemeManager::instance();
+        manager.setHighContrastOverride(true);
+        const auto css = manager.colors().stylesheet();
+        QVERIFY(css.contains("outline:2px solid"));
+        QVERIFY(css.contains("QToolButton { border:1px solid"));
+        QVERIFY(css.contains("QTreeWidget,QListWidget { border:1px solid"));
+        QVERIFY(css.contains("QTextEdit#manuscriptEditor { border:1px solid"));
+        manager.setHighContrastOverride(std::nullopt);
+    }
+    void highContrastLauncherApplication()
+    {
+        auto &manager = folimere::ThemeManager::instance();
+        manager.setHighContrastOverride(true);
+        folimere::ProjectLauncher launcher;
+        showCentered(launcher);
+        QVERIFY(QTest::qWaitForWindowExposed(&launcher));
+        QVERIFY(launcher.styleSheet().contains("QDialog#projectLauncher"));
+        QVERIFY(launcher.styleSheet().contains("border:2px solid"));
+        manager.setHighContrastOverride(std::nullopt);
     }
 };
 

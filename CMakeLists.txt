@@ -41,16 +41,36 @@ qt_add_resources(folimere_manuscript proofing_dictionaries PREFIX "/proofing" BA
  assets/dictionaries/en_GB.dic assets/dictionaries/README_en_US.txt assets/dictionaries/README_en_GB.txt assets/dictionaries/license.txt)
 qt_add_resources(folimere_desktop proofing_notices PREFIX "/proofing/notices" BASE "third_party/hunspell"
  FILES third_party/hunspell/COPYING third_party/hunspell/COPYING.LESSER third_party/hunspell/COPYING.MPL third_party/hunspell/license.hunspell)
-qt_add_resources(folimere_desktop application_license PREFIX "/license" BASE "${CMAKE_CURRENT_SOURCE_DIR}" FILES LICENSE THIRD_PARTY_NOTICES.md)
+qt_add_resources(folimere_desktop application_license PREFIX "/license" BASE "${CMAKE_CURRENT_SOURCE_DIR}" FILES LICENSE COPYING COPYING.LESSER THIRD_PARTY_NOTICES.md)
 target_compile_definitions(folimere_desktop PUBLIC FOLIMERE_VERSION="${PROJECT_VERSION}")
-qt_add_resources(folimere_desktop help_notices PREFIX "/help" BASE "assets/icons/fluent" FILES assets/icons/fluent/LICENSE)
+qt_add_resources(folimere_desktop help_notices PREFIX "/help" BASE "assets/icons/fluent" FILES assets/icons/fluent/LICENSE assets/icons/fluent/README.md)
 qt_add_resources(folimere_desktop tutorial_mascot PREFIX "/brand" BASE "assets/brand" FILES assets/brand/cinderluna-mascot.svg)
-qt_add_resources(folimere_desktop launcher_art PREFIX "/brand" BASE "assets/brand" FILES assets/brand/startup-banner.svg)
+qt_add_resources(folimere_desktop launcher_art PREFIX "/brand" BASE "assets/brand" FILES assets/brand/startup-banner.svg assets/brand/folimere-mark.svg)
 file(GLOB FOLIMERE_TOOLBAR_ICONS CONFIGURE_DEPENDS "assets/icons/fluent/*.svg")
 qt_add_resources(folimere_desktop toolbar_icons PREFIX "/icons" BASE "assets/icons" FILES ${FOLIMERE_TOOLBAR_ICONS})
 add_executable(folimere src/desktop/main.cpp)
 set_target_properties(folimere PROPERTIES WIN32_EXECUTABLE "$<NOT:$<CONFIG:Debug>>")
 target_link_libraries(folimere PRIVATE folimere_desktop)
+option(FOLIMERE_DEPLOY_TO_BUILD "Deploy Qt runtime libraries and plugins to build directory for IDE debugging" ON)
+if(WIN32 AND FOLIMERE_DEPLOY_TO_BUILD AND WINDEPLOYQT_EXECUTABLE)
+  add_custom_command(
+    TARGET folimere POST_BUILD
+    COMMAND "${WINDEPLOYQT_EXECUTABLE}"
+            --release
+            --no-translations
+            --compiler-runtime
+            --no-opengl-sw
+            --no-system-d3d-compiler
+            --no-system-dxc-compiler
+            -test
+            --skip-plugin-types generic
+            --exclude-plugins qwebp,qgif
+            --include-plugins qoffscreen
+            --add-plugin-types imageformats,iconengines,styles
+            "$<TARGET_FILE:folimere>"
+    COMMENT "Deploying Qt runtime libraries to build directory for IDE debugging"
+  )
+endif()
 include(CTest)
 option(FOLIMERE_DEVTOOLS "Build the reusable Qt widget inspector and opt-in Folimere integration" OFF)
 if(FOLIMERE_DEVTOOLS)

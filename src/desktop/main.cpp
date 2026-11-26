@@ -1,10 +1,12 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+// Copyright (C) 2026 Folimere contributors.
 #include "application/ProjectLibrary.h"
 #include "desktop/MainWindow.h"
 #include "desktop/ProjectLauncher.h"
 #include <QApplication>
 #include <QIcon>
 #include <memory>
-#if defined(Q_OS_WIN)
+#ifdef Q_OS_WIN
 #include <windows.h>
 #endif
 #ifdef FOLIMERE_DEVTOOLS
@@ -13,7 +15,7 @@
 
 int main(int argc, char **argv)
 {
-#if defined(Q_OS_WIN)
+#ifdef Q_OS_WIN
     SetDllDirectoryW(L"");
     SetDefaultDllDirectories(LOAD_LIBRARY_SEARCH_DEFAULT_DIRS);
 #endif

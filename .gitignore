@@ -10,6 +10,7 @@ CMakeUserPresets.json
 /build*/
 /cmake-build-*/
 /out/
+/dist/
 /measurements/
 /.cache/
 /CMakeFiles/

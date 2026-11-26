@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+// Copyright (C) 2026 Folimere contributors.
 #include "desktop/TutorialCoach.h"
 #include "desktop/Theme.h"
 #include <QApplication>
@@ -216,7 +218,7 @@ void TutorialCoach::arrange()
     spotlight->setProperty("highlightRect", area);
     spotlight->setGeometry(host_->rect());
     spotlight->update();
-    bubble_->setFixedWidth(qMin(510, host_->width() - 24));
+    bubble_->setFixedWidth(qMax(120, qMin(510, host_->width() - 24)));
     bubble_->adjustSize();
     const int width = bubble_->width(), height = bubble_->height();
     QPoint position(area.right() + 14, area.top());

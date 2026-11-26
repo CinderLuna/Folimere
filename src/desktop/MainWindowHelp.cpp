@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+// Copyright (C) 2026 Folimere contributors.
 #include "desktop/MainWindow.h"
 #include "desktop/TutorialCoach.h"
 #include "storage/ProjectStore.h"
@@ -225,23 +227,38 @@ void MainWindow::showHelp(const QString &topic)
 <p><b>Keep independent backups</b> outside the working folder. Structural scene/character deletion has no undo or trash. Discard intentionally drops unsaved changes.</p>)");
     QFile license(":/help/LICENSE");
     license.open(QIODevice::ReadOnly);
+    QFile iconReadme(":/help/README.md");
+    iconReadme.open(QIODevice::ReadOnly);
     page("About",
          QString("<h2>Folimere %1</h2><p>Cinderluna · Novel-first storywriting</p>"
                  "<p>Qt runtime %2 · Qt build %3<br>%4<br>Platform plugin: %5</p>"
                  "<p>Windows / Qt 6.9.3 / MinGW is the exercised desktop configuration. Other kits "
                  "use conventional title bars; other operating systems remain unqualified.</p>"
-                 "<p>Folimere is licensed under GNU GPL version 3 or, at your option, any later version "
-                 "(GPL-3.0-or-later). It comes without warranty. See the License tab for the full terms.</p>"
+                 "<p>Folimere is licensed under GNU Lesser General Public License version 3 or, at your "
+                 "option, any later version (LGPL-3.0-or-later). It comes without warranty. See the "
+                 "License tab for the full terms.</p>"
                  "<p>Your original manuscripts and exports remain yours. Third-party components retain "
-                 "their own licenses. This unreleased build has not completed release qualification.</p>"
-                 "<h3>Fluent UI System Icons notice</h3><pre>%6</pre>")
+                 "their own licenses. This public beta build has not completed full release qualification.</p>"
+                 "<h3>Fluent UI System Icons notice</h3><pre>%6\n%7</pre>")
              .arg(QString(FOLIMERE_VERSION), QString(qVersion()), QString(QT_VERSION_STR),
                   QSysInfo::buildAbi().toHtmlEscaped(), QApplication::platformName().toHtmlEscaped(),
-                  QString::fromUtf8(license.readAll()).toHtmlEscaped()));
-    QFile applicationLicense(":/license/LICENSE");
+                  QString::fromUtf8(license.readAll()).toHtmlEscaped(),
+                  QString::fromUtf8(iconReadme.readAll()).toHtmlEscaped()));
+    QFile applicationLicense(":/license/COPYING.LESSER");
+    QFile gplLicense(":/license/COPYING");
+    QFile thirdParty(":/license/THIRD_PARTY_NOTICES.md");
     if (applicationLicense.open(QIODevice::ReadOnly))
-        page("License", "<h2>GNU GPL version 3 or later</h2><pre>" +
-                            QString::fromUtf8(applicationLicense.readAll()).toHtmlEscaped() + "</pre>");
+    {
+        QString licenseHtml = "<h2>GNU Lesser General Public License version 3 or later</h2><pre>" +
+                              QString::fromUtf8(applicationLicense.readAll()).toHtmlEscaped() + "</pre>";
+        if (gplLicense.open(QIODevice::ReadOnly))
+            licenseHtml += "<h3>GNU General Public License version 3 (referenced by LGPL-3.0)</h3><pre>" +
+                           QString::fromUtf8(gplLicense.readAll()).toHtmlEscaped() + "</pre>";
+        if (thirdParty.open(QIODevice::ReadOnly))
+            licenseHtml += "<h3>Third-party notices</h3><pre>" +
+                           QString::fromUtf8(thirdParty.readAll()).toHtmlEscaped() + "</pre>";
+        page("License", licenseHtml);
+    }
     auto *buttons = new QDialogButtonBox(QDialogButtonBox::Close);
     connect(buttons, &QDialogButtonBox::rejected, dialog, &QDialog::close);
     layout->addWidget(buttons);

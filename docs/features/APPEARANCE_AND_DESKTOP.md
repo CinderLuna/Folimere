@@ -14,12 +14,13 @@ View → Theme chooses a built-in palette; View → Appearance independently cho
 | Slate | Cool pale gray, blue accents | Blue charcoal, pale blue accents |
 | Aubergine | Pale lavender, violet accents | Deep plum, dusty lavender accents |
 | Rosewood | Warm stone, rose accents | Brown/rose charcoal, muted rose accents |
+| High Contrast | Pure white surfaces, black text, navy selection, solid borders | Pure black surfaces, white text, cyan selection, solid borders |
 
-Application-wide QSettings keys `ui/theme` and `ui/appearance` store stable lowercase choices. Unknown theme falls back to Slate; unknown appearance to Follow system. Failed settings write reports that the choice only applies for the session. System changes are event-driven through Qt style hints, not polled. Themes are built-ins, not imported/executable community themes.
+Application-wide QSettings keys `ui/theme` and `ui/appearance` store stable lowercase choices. Unknown theme falls back to Slate; unknown appearance to Follow system. Failed settings write reports that the choice only applies for the session. System changes are event-driven through Qt style hints and Windows setting change messages (`WM_THEMECHANGED`, `WM_SETTINGCHANGE`), not polled. When Windows High Contrast is enabled, Folimere automatically adapts to system contrast theme colors (`COLOR_WINDOW`, `COLOR_WINDOWTEXT`, `COLOR_HIGHLIGHT`, `COLOR_HOTLIGHT`), enforces visible borders on interactive controls, and renders thick focus indicators. High Contrast can also be chosen directly from the Theme menu. Themes are built-ins, not imported/executable community themes.
 
 Theme changes do not rewrite scene HTML/project files. Default manuscript text follows palette text; explicitly colored text/highlight remains fixed. Toolbar color indicators retain last chosen color; neutral graphite/white book icon stays independent of theme. Source SVGs and Fluent icon attribution live under assets; operating-system executable icon/installer packaging is a separate release task.
 
-Automated tests check prose and selection contrast for all twelve light/dark palettes, saved choice reload and unchanged document/file content. They do not certify every disabled/hover/focus color, native dialog, OS transition or assistive technology.
+Automated tests check prose and selection contrast for all fourteen light/dark palettes, saved choice reload, high-contrast borders and focus indicators, and unchanged document/file content. They do not certify every disabled/hover/focus color, native dialog, OS transition or assistive technology.
 
 ## Layout and workspace restoration
 
@@ -62,7 +63,7 @@ Actual Narrator speech and native accessibility-bridge validation remain pending
 
 Native controls carry many accessible names and keyboard equivalents; graph can be bypassed using scene/path controls. There is no complete screen-reader/focus-order certification, graph accessibility tree audit, UI localization (`tr()`/translation catalog) rollout or qualified RTL/IME language matrix. Unicode storage tests do not substitute for composition tests. There is no explicit reduced-motion setting or certification of every native animation preference.
 
-No application network service, required account, telemetry, updater, hosted sharing, remote AI or continuous rendering loop is implemented. Probe fixtures are synthetic; neither measured battery efficiency nor broad large-project performance is established. GPL-3.0-or-later is applied and dependency notices are included. Governance, conduct/security/contribution policies, signed installers, file associations and supported-platform distribution policy remain release work.
+No application network service, required account, telemetry, updater, hosted sharing, remote AI or continuous rendering loop is implemented. Probe fixtures are synthetic; neither measured battery efficiency nor broad large-project performance is established. LGPL-3.0-or-later is applied and dependency notices are included. Governance, conduct/security/contribution policies, signed installers, file associations and supported-platform distribution policy remain release work.
 
 ## Evidence and acceptance
 

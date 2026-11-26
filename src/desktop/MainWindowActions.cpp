@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+// Copyright (C) 2026 Folimere contributors.
 #include "application/Manuscript.h"
 #include "desktop/MainWindow.h"
 #include "desktop/PathsView.h"
@@ -53,17 +55,19 @@ void MainWindow::addScene()
     if (!chosenChapter.isNull())
     {
         anchor = QUuid{};
-        for (const auto &o : std::as_const(project_.path(pathId_)->scenes))
-            if (o.chapter == chosenChapter)
-                anchor = o.scene;
+        if (const auto *path = project_.path(pathId_))
+            for (const auto &o : std::as_const(path->scenes))
+                if (o.chapter == chosenChapter)
+                    anchor = o.scene;
     }
     const auto id = project_.addScene(pathId_, anchor, name, chosenChapter);
     if (id.isNull())
         return;
     if (!chosenChapter.isNull())
-        for (auto &o : project_.path(pathId_)->scenes)
-            if (o.scene == id)
-                o.chapter = chosenChapter;
+        if (auto *path = project_.path(pathId_))
+            for (auto &o : path->scenes)
+                if (o.scene == id)
+                    o.chapter = chosenChapter;
     changed();
     rebuildNavigation();
     selectScene(id, true);
@@ -132,9 +136,12 @@ void MainWindow::duplicateScene()
     const auto id = project_.addScene(pathId_, selected_, s->title + " (copy)");
     if (id.isNull())
         return;
-    *project_.scene(id) = original;
-    project_.scene(id)->id = id;
-    project_.scene(id)->title = original.title + " (copy)";
+    if (auto *copy = project_.scene(id))
+    {
+        *copy = original;
+        copy->id = id;
+        copy->title = original.title + " (copy)";
+    }
     changed();
     rebuildNavigation();
     selectScene(id, true);

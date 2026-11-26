@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+// Copyright (C) 2026 Folimere contributors.
 #ifndef FOLIMERE_DESKTOP_PROJECTLAUNCHER_H
 #define FOLIMERE_DESKTOP_PROJECTLAUNCHER_H
 #include <QDialog>
@@ -32,6 +34,7 @@ class ProjectLauncher final : public QDialog
     }
 
   private:
+    void applyTheme();
     void refresh();
     void openSelected();
     void browse(bool relocate = false);

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+// Copyright (C) 2026 Folimere contributors.
 #include "desktop/FormattingToolbar.h"
 #include "desktop/ColorPalette.h"
 #include "desktop/Theme.h"
@@ -135,6 +137,71 @@ FormattingToolbar::FormattingToolbar(QWidget *parent) : QWidget(parent)
     redo_ = command(top, "formatRedo", "Redo", "arrow_redo", [this] { editor_->redo(); });
     undo_->setShortcut(QKeySequence::Undo);
     redo_->setShortcut(QKeySequence::Redo);
+    top->addSeparator();
+    const auto addSymbolButton = [this, top](const QString &name, const QString &glyph, const QString &label,
+                                             const std::function<void()> &run)
+    {
+        auto *action = command(top, name, label, {}, run);
+        action->setText(glyph);
+        if (auto *button = qobject_cast<QToolButton *>(top->widgetForAction(action)))
+            button->setToolButtonStyle(Qt::ToolButtonTextOnly);
+        return action;
+    };
+    addSymbolButton("insertEmDash", QStringLiteral("—"), "Insert em dash (—)",
+                    [this] { insertSymbol(QStringLiteral("\u2014")); });
+    addSymbolButton("insertEnDash", QStringLiteral("–"), "Insert en dash (–)",
+                    [this] { insertSymbol(QStringLiteral("\u2013")); });
+    addSymbolButton("insertEllipsis", QStringLiteral("…"), "Insert ellipsis (…)",
+                    [this] { insertSymbol(QStringLiteral("\u2026")); });
+    addSymbolButton("insertDoubleQuotes", QStringLiteral("“ ”"),
+                    "Wrap selection or insert curly double quotes (“ ”)",
+                    [this] { wrapQuotes(QStringLiteral("\u201C"), QStringLiteral("\u201D")); });
+    addSymbolButton("insertSingleQuotes", QStringLiteral("‘ ’"),
+                    "Wrap selection or insert curly single quotes (‘ ’)",
+                    [this] { wrapQuotes(QStringLiteral("\u2018"), QStringLiteral("\u2019")); });
+    auto *moreSymbols = addSymbolButton("insertMoreSymbols", QStringLiteral("§"),
+                                        "More quotes & typographic symbols", [] {});
+    auto *symbolsMenu = new QMenu(this);
+    const auto addMenuSymbol = [this, symbolsMenu](const QString &name, const QString &label,
+                                                   const std::function<void()> &run)
+    {
+        auto *action = symbolsMenu->addAction(label);
+        action->setObjectName(name);
+        connect(action, &QAction::triggered, this,
+                [this, run]
+                {
+                    if (!editor_)
+                        return;
+                    run();
+                    if (editor_)
+                        editor_->setFocus();
+                    setEditor(editor_);
+                });
+    };
+    addMenuSymbol("insertLeftDoubleQuote", QStringLiteral("Opening double quote (\u201C)"),
+                  [this] { insertSymbol(QStringLiteral("\u201C")); });
+    addMenuSymbol("insertRightDoubleQuote", QStringLiteral("Closing double quote (\u201D)"),
+                  [this] { insertSymbol(QStringLiteral("\u201D")); });
+    addMenuSymbol("insertLeftSingleQuote", QStringLiteral("Opening single quote (\u2018)"),
+                  [this] { insertSymbol(QStringLiteral("\u2018")); });
+    addMenuSymbol("insertRightSingleQuote", QStringLiteral("Closing single quote / apostrophe (\u2019)"),
+                  [this] { insertSymbol(QStringLiteral("\u2019")); });
+    addMenuSymbol("insertGuillemets", QStringLiteral("Guillemets (\u00AB \u00BB)"),
+                  [this] { wrapQuotes(QStringLiteral("\u00AB"), QStringLiteral("\u00BB")); });
+    addMenuSymbol("insertSingleGuillemets", QStringLiteral("Single guillemets (\u2039 \u203A)"),
+                  [this] { wrapQuotes(QStringLiteral("\u2039"), QStringLiteral("\u203A")); });
+    symbolsMenu->addSeparator();
+    addMenuSymbol("insertSectionSign", QStringLiteral("Section sign (\u00A7)"),
+                  [this] { insertSymbol(QStringLiteral("\u00A7")); });
+    addMenuSymbol("insertPilcrow", QStringLiteral("Pilcrow (\u00B6)"),
+                  [this] { insertSymbol(QStringLiteral("\u00B6")); });
+    addMenuSymbol("insertAsterism", QStringLiteral("Scene break asterism (\u2042)"),
+                  [this] { insertSymbol(QStringLiteral("\u2042")); });
+    addMenuSymbol("insertNonBreakingSpace", QStringLiteral("Non-breaking space"),
+                  [this] { insertSymbol(QStringLiteral("\u00A0")); });
+    moreSymbols->setMenu(symbolsMenu);
+    if (auto *button = qobject_cast<QToolButton *>(top->widgetForAction(moreSymbols)))
+        button->setPopupMode(QToolButton::InstantPopup);
     auto *spacer = new QWidget(top);
     spacer->setObjectName("commandSpacer");
     spacer->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
@@ -254,14 +321,16 @@ FormattingToolbar::FormattingToolbar(QWidget *parent) : QWidget(parent)
         connect(more, &QAction::triggered, this,
                 [this, highlight, apply]
                 {
+                    QPointer<FormattingToolbar> self(this);
                     const auto initial =
                         highlight
                             ? (highlightColor_.alpha() ? highlightColor_ : QColor("#F2DA70"))
                             : (textColor_.isValid() ? textColor_ : ThemeManager::instance().colors().text);
                     const auto chosen =
                         QColorDialog::getColor(initial, this, highlight ? "Highlight color" : "Text color");
-                    if (chosen.isValid())
-                        apply(chosen);
+                    if (!self || !chosen.isValid())
+                        return;
+                    apply(chosen);
                 });
         action->setMenu(menu);
         if (auto *button = qobject_cast<QToolButton *>(bottom->widgetForAction(action)))
@@ -347,9 +416,10 @@ FormattingToolbar::FormattingToolbar(QWidget *parent) : QWidget(parent)
             {
                 if (!editor_)
                     return;
+                QPointer<FormattingToolbar> self(this);
                 bool accepted = false;
                 const auto font = QFontDialog::getFont(&accepted, editor_->currentFont(), this, "Font");
-                if (!accepted)
+                if (!self || !accepted || !editor_)
                     return;
                 QTextCharFormat format;
                 format.setFont(font);
@@ -518,6 +588,31 @@ void FormattingToolbar::mergeFormat(const QTextCharFormat &format)
     }
     selection.endEditBlock();
     editor_->setTextCursor(selection);
+}
+void FormattingToolbar::insertSymbol(const QString &text)
+{
+    if (!editor_)
+        return;
+    auto cursor = editor_->textCursor();
+    cursor.insertText(text);
+    editor_->setTextCursor(cursor);
+}
+void FormattingToolbar::wrapQuotes(const QString &open, const QString &close)
+{
+    if (!editor_)
+        return;
+    auto cursor = editor_->textCursor();
+    if (cursor.hasSelection())
+    {
+        const QString selected = cursor.selectedText();
+        cursor.insertText(open + selected + close);
+    }
+    else
+    {
+        cursor.insertText(open + close);
+        cursor.movePosition(QTextCursor::PreviousCharacter, QTextCursor::MoveAnchor, close.size());
+    }
+    editor_->setTextCursor(cursor);
 }
 void FormattingToolbar::changeList(bool numbered)
 {

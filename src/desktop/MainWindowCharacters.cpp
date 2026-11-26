@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+// Copyright (C) 2026 Folimere contributors.
 #include "desktop/CharacterEditor.h"
 #include "desktop/FormattingToolbar.h"
 #include "desktop/MainWindow.h"

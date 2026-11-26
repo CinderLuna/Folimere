@@ -1,6 +1,9 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+// Copyright (C) 2026 Folimere contributors.
 #include "desktop/ProjectLauncher.h"
 #include "application/ProjectLibrary.h"
 #include "desktop/Theme.h"
+#include "desktop/UiIcons.h"
 #include "storage/RecoveryStore.h"
 #include <QApplication>
 #include <QDialogButtonBox>
@@ -80,18 +83,20 @@ class ProjectRowDelegate final : public QStyledItemDelegate
         const auto *style = option.widget ? option.widget->style() : QApplication::style();
         style->drawControl(QStyle::CE_ItemViewItem, &background, painter, option.widget);
         painter->save();
+        const auto colors = ThemeManager::instance().colors();
+        const bool selectedRow = option.state.testFlag(QStyle::State_Selected);
         const auto area = option.rect.adjusted(8, 6, -12, -6);
-        const auto icon = QApplication::windowIcon().isNull() ? style->standardIcon(QStyle::SP_FileIcon)
-                                                              : QApplication::windowIcon();
+        const auto icon = brandIcon(selectedRow ? colors.selectedText : colors.accent);
         icon.paint(painter, QRect(area.left(), area.center().y() - 10, 20, 20));
         const auto text = area.adjusted(30, 0, 0, 0);
         painter->setFont(option.font);
-        painter->setPen(QColor("#edf0f4"));
+        painter->setPen(selectedRow ? colors.selectedText : colors.text);
         const int line = option.fontMetrics.height();
         painter->drawText(
             QRect(text.left(), text.top(), text.width(), line), Qt::AlignLeft | Qt::AlignVCenter,
             option.fontMetrics.elidedText(index.data().toString(), Qt::ElideRight, text.width()));
-        painter->setPen(index.data(ExistsRole).toBool() ? QColor("#aab6c5") : QColor("#e5b884"));
+        painter->setPen(selectedRow ? colors.selectedText
+                                    : (index.data(ExistsRole).toBool() ? colors.muted : colors.accent));
         const auto folder = index.data(FolderRole).toString();
         painter->drawText(QRect(text.left(), text.bottom() - line + 1, text.width(), line),
                           Qt::AlignLeft | Qt::AlignVCenter,
@@ -124,26 +129,8 @@ ProjectLauncher::ProjectLauncher(QWidget *parent) : QDialog(parent)
     initializeLauncherArt();
     resize(800, 650);
     setMinimumSize(640, 590);
-    setStyleSheet(ThemeManager::instance().colors().stylesheet() + QStringLiteral(R"(
-        QDialog#projectLauncher { background:#20252d; color:#f0f0ed; }
-        QDialog#projectLauncher QLabel { color:#f0f0ed; background:transparent; }
-        QDialog#projectLauncher QPushButton { background:#272e38; color:#edf0f4;
-            border:1px solid #465160; border-radius:3px; padding:8px 14px; }
-        QDialog#projectLauncher QPushButton:hover { background:#354355; border-color:#7898c4; }
-        QDialog#projectLauncher QPushButton:focus { border:1px solid #a1c3ef; }
-        QDialog#projectLauncher QPushButton:disabled { color:#818c9a; border-color:#343d48; }
-        QDialog#projectLauncher QPushButton#launcherNew,
-        QDialog#projectLauncher QPushButton#launcherOpen { background:#496f9e; border-color:#7898c4; }
-        QDialog#projectLauncher QTreeWidget { background:#19212b; color:#edf0f4; border:1px solid #3b4858; border-radius:3px; outline:0; }
-        QDialog#projectLauncher QTreeWidget::item { border:0; }
-        QDialog#projectLauncher QTreeWidget::item:hover { background:#2a3543; }
-        QDialog#projectLauncher QTreeWidget::item:selected { background:#354b67; color:#ffffff; }
-        QDialog#projectLauncher QTabBar::tab { background:transparent; color:#b2bbc7;
-            padding:12px 18px; border:0; border-bottom:3px solid transparent; }
-        QDialog#projectLauncher QTabBar::tab:selected { color:#ffffff; border-bottom-color:#7898c4; }
-        QDialog#projectLauncher QToolButton { color:#d9e4f2; background:transparent; border:0; padding:8px; }
-        QToolButton#launcherManage::menu-indicator { image:none; width:0; height:0; }
-    )"));
+    applyTheme();
+    connect(&ThemeManager::instance(), &ThemeManager::changed, this, &ProjectLauncher::applyTheme);
     auto *layout = new QVBoxLayout(this);
     layout->setContentsMargins(0, 0, 0, 16);
     layout->setSpacing(12);
@@ -151,7 +138,8 @@ ProjectLauncher::ProjectLauncher(QWidget *parent) : QDialog(parent)
     auto *branding = new QHBoxLayout(banner);
     branding->setContentsMargins(30, 0, 30, 0);
     auto *mark = new QLabel;
-    mark->setPixmap(QApplication::windowIcon().pixmap(40, 40));
+    mark->setObjectName("launcherBannerMark");
+    mark->setPixmap(brandIcon(QColor("#F5F1E8")).pixmap(40, 40));
     branding->addWidget(mark);
     auto *title = new QLabel("Folimere");
     title->setStyleSheet("font-size:32px; font-weight:600; color:#f5f1e8;");
@@ -215,7 +203,8 @@ ProjectLauncher::ProjectLauncher(QWidget *parent) : QDialog(parent)
     emptyLayout->setContentsMargins(0, 10, 0, 10);
     emptyLayout->addStretch();
     auto *book = new QLabel;
-    book->setPixmap(QApplication::windowIcon().pixmap(64, 64));
+    book->setObjectName("launcherEmptyMark");
+    book->setPixmap(brandIcon(ThemeManager::instance().colors().accent).pixmap(56, 56));
     book->setAlignment(Qt::AlignCenter);
     emptyLayout->addWidget(book);
     auto *headline = new QLabel("A first line. A thousand possibilities.");
@@ -227,7 +216,7 @@ ProjectLauncher::ProjectLauncher(QWidget *parent) : QDialog(parent)
     auto *hint = new QLabel("Create a project, or open a story already in progress.");
     hint->setWordWrap(true);
     hint->setAlignment(Qt::AlignCenter);
-    hint->setStyleSheet("color:#b2bbc7; font-size:14px;");
+    hint->setStyleSheet("font-size:14px;");
     emptyLayout->addWidget(hint);
     emptyLayout->addStretch();
     pages_->addWidget(empty);
@@ -303,7 +292,7 @@ ProjectLauncher::ProjectLauncher(QWidget *parent) : QDialog(parent)
     folder_ = new QLabel;
     folder_->setTextFormat(Qt::PlainText);
     folder_->setWordWrap(true);
-    folder_->setStyleSheet("color:#aab6c5; font-size:11px;");
+    folder_->setStyleSheet("font-size:11px;");
     auto *footer = new QHBoxLayout;
     auto *choose = new QPushButton("Change…");
     choose->setObjectName("launcherFolder");
@@ -351,6 +340,55 @@ ProjectLauncher::ProjectLauncher(QWidget *parent) : QDialog(parent)
         projects_->setFocus();
     else
         create->setFocus();
+}
+void ProjectLauncher::applyTheme()
+{
+    const auto colors = ThemeManager::instance().colors();
+    setPalette(colors.palette());
+    if (auto *emptyMark = findChild<QLabel *>("launcherEmptyMark"))
+        emptyMark->setPixmap(brandIcon(colors.accent).pixmap(56, 56));
+    const QString focusBorder = colors.highContrast ? "2px solid $accent; outline:2px solid $accent;" : "1px solid $accent;";
+    const QString primaryStyle = colors.highContrast
+                                     ? "background:$selection; color:$selectedText; border:2px solid $accent;"
+                                     : "background:$accent; color:$background; border:1px solid $accent;";
+    const QString tabStyle =
+        colors.highContrast
+            ? "QDialog#projectLauncher QTabBar::tab { background:$chrome; color:$text; padding:12px 18px; border:1px solid $border; }"
+              "QDialog#projectLauncher QTabBar::tab:selected { background:$selection; color:$selectedText; border:2px solid $accent; }"
+            : "QDialog#projectLauncher QTabBar::tab { background:transparent; color:$muted; padding:12px 18px; border:0; border-bottom:3px solid transparent; }"
+              "QDialog#projectLauncher QTabBar::tab:selected { color:$text; border-bottom-color:$accent; }";
+    QString css = colors.stylesheet() + QStringLiteral(R"(
+        QDialog#projectLauncher { background:$background; color:$text; }
+        QDialog#projectLauncher QLabel { color:$text; background:transparent; }
+        QDialog#projectLauncher QPushButton { background:$panel; color:$text;
+            border:1px solid $border; border-radius:3px; padding:8px 14px; }
+        QDialog#projectLauncher QPushButton:hover { background:$selection; color:$selectedText; border:1px solid $accent; }
+        QDialog#projectLauncher QPushButton:focus { border:%1 }
+        QDialog#projectLauncher QPushButton:disabled { color:$muted; border-color:$border; }
+        QDialog#projectLauncher QPushButton#launcherNew,
+        QDialog#projectLauncher QPushButton#launcherOpen { %2 }
+        QDialog#projectLauncher QTreeWidget { background:$panel; color:$text; border:1px solid $border; border-radius:3px; outline:0; }
+        QDialog#projectLauncher QTreeWidget::item { border:0; }
+        QDialog#projectLauncher QTreeWidget::item:hover { background:$chrome; }
+        QDialog#projectLauncher QTreeWidget::item:selected { background:$selection; color:$selectedText; border:1px solid $accent; }
+        %3
+        QDialog#projectLauncher QToolButton { color:$text; background:transparent; border:%4; padding:8px; }
+        QToolButton#launcherManage::menu-indicator { image:none; width:0; height:0; }
+    )")
+                                            .arg(focusBorder, primaryStyle, tabStyle,
+                                                 colors.highContrast ? "1px solid $border" : "0");
+    const QList<QPair<QString, QColor>> values{{"selectedText", colors.selectedText},
+                                               {"background", colors.background},
+                                               {"selection", colors.selection},
+                                               {"chrome", colors.chrome},
+                                               {"panel", colors.panel},
+                                               {"border", colors.border},
+                                               {"accent", colors.accent},
+                                               {"muted", colors.muted},
+                                               {"text", colors.text}};
+    for (const auto &val : values)
+        css.replace("$" + val.first, val.second.name());
+    setStyleSheet(css);
 }
 void ProjectLauncher::refresh()
 {
@@ -405,8 +443,9 @@ void ProjectLauncher::refresh()
         item->setData(0, FolderRole,
                       entry.exists ? QDir::toNativeSeparators(QFileInfo(entry.path).absolutePath())
                                    : "File moved or unavailable — locate it to continue");
+        const auto colors = ThemeManager::instance().colors();
         item->setTextAlignment(1, Qt::AlignRight | Qt::AlignVCenter);
-        item->setForeground(1, QColor(entry.exists ? "#aab6c5" : "#e5b884"));
+        item->setForeground(1, entry.exists ? colors.muted : colors.accent);
         item->setToolTip(0, QDir::toNativeSeparators(entry.path));
         item->setToolTip(1, entry.exists ? "Modified " + timestamp : "Locate the file or remove this entry");
         item->setData(0, Qt::AccessibleTextRole, entry.name + ". " + entry.path + ". " + timestamp);

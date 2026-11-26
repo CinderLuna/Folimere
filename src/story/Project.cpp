@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+// Copyright (C) 2026 Folimere contributors.
 #include "story/Project.h"
 #include <QHash>
 #include <QRegularExpression>
@@ -191,8 +193,13 @@ bool Project::moveScene(const QUuid &pathId, const QUuid &sceneId, int delta, QS
     for (int i = 0; i < p->scenes.size(); ++i)
         if (p->scenes[i].scene == sceneId)
         {
+            if (delta < -i || delta >= p->scenes.size() - i)
+            {
+                error = "Move within this chapter, or change chapter in the inspector.";
+                return false;
+            }
             const int target = i + delta;
-            if (target < 0 || target >= p->scenes.size() || p->scenes[target].chapter != p->scenes[i].chapter)
+            if (p->scenes[target].chapter != p->scenes[i].chapter)
             {
                 error = "Move within this chapter, or change chapter in the inspector.";
                 return false;
@@ -213,7 +220,7 @@ bool Project::moveChapter(const QUuid &chapterId, int delta, QString &error)
     for (int i = 0; i < chapters.size(); ++i)
         if (chapters[i].id == chapterId)
             index = i;
-    if (index < 0 || index + delta < 0 || index + delta >= chapters.size())
+    if (index < 0 || delta < -index || delta >= chapters.size() - index)
     {
         error = "Chapter cannot move beyond this boundary.";
         return false;
