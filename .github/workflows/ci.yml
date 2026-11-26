@@ -28,7 +28,7 @@ jobs:
           host: windows
           target: desktop
           arch: win64_mingw
-          tools: tools_mingw1310,tools_ninja,tools_cmake
+          tools: tools_mingw1310
           set-env: true
 
       - name: Configure, build, and test
