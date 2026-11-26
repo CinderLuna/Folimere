@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title-folimere-icon">
+  <title id="title-folimere-icon">Folimere Application Icon</title>
+  <!-- App Icon: The Story Leaf (transparent background, light/accent palette for light & dark taskbars) -->
+  <g stroke="#1F5140" stroke-width="6" stroke-linejoin="round">
+    <!-- Left Folio-Leaf Wing -->
+    <path fill="#F8F7F2"
+          d="M 108 30
+             C 68 58, 42 96, 42 136
+             C 42 170, 66 194, 98 202
+             V 82
+             C 98 60, 102 42, 108 30
+             Z"/>
+    <!-- Right Folio-Leaf Wing -->
+    <path fill="#F8F7F2"
+          d="M 148 30
+             C 188 58, 214 96, 214 136
+             C 214 170, 190 194, 158 202
+             V 82
+             C 158 60, 154 42, 148 30
+             Z"/>
+    <!-- Central Quill Stem / Midrib -->
+    <path fill="#34D399"
+          d="M 128 38
+             A 10 10 0 0 1 138 48
+             V 222
+             A 10 10 0 0 1 118 222
+             V 48
+             A 10 10 0 0 1 128 38
+             Z"/>
+  </g>
+</svg>

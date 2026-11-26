@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title-folimere-mark">
+  <title id="title-folimere-mark">Folimere Mark - The Story Leaf</title>
+  <!-- Left Folio-Leaf Wing -->
+  <path fill="#ffffff"
+        d="M 108 30
+           C 68 58, 42 96, 42 136
+           C 42 170, 66 194, 98 202
+           V 82
+           C 98 60, 102 42, 108 30
+           Z"/>
+  <!-- Right Folio-Leaf Wing -->
+  <path fill="#ffffff"
+        d="M 148 30
+           C 188 58, 214 96, 214 136
+           C 214 170, 190 194, 158 202
+           V 82
+           C 158 60, 154 42, 148 30
+           Z"/>
+  <!-- Central Quill Stem / Midrib -->
+  <path fill="#ffffff"
+        d="M 128 38
+           A 10 10 0 0 1 138 48
+           V 222
+           A 10 10 0 0 1 118 222
+           V 48
+           A 10 10 0 0 1 128 38
+           Z"/>
+</svg>

@@ -1,0 +1,60 @@
+# Local editors, language servers and compilation databases
+.clangd
+compile_commands.json
+compile-commands.json
+/.vscode/
+/.idea/
+CMakeUserPresets.json
+
+# Generated build trees, caches, runtime deployments and machine measurements
+/build*/
+/cmake-build-*/
+/out/
+/dist/
+/measurements/
+/.cache/
+/CMakeFiles/
+/CMakeCache.txt
+/Testing/
+*.user
+*.user.*
+*.exe
+*.dll
+*.pdb
+*.obj
+*.o
+*.a
+*.lib
+
+# Private manuscripts, autosaves, backups and cooperative locks
+*.folimere
+*.folimere.bak
+*.folimere.lock
+*.folimere.active.lock
+/local-projects/
+
+# Release archives and packaging artifacts
+*.zip
+*.7z
+*.tar.gz
+*.msi
+*.pkg
+
+# Locally generated synthetic fixtures and historical diagnostic captures
+/fixtures/*.html
+/editor-smoke.png
+/workspace-*.png
+/sample-*.png
+/folimere-check-*/
+
+# Local environment secrets and OS metadata
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Python fixture tooling
+__pycache__/
+*.py[cod]
