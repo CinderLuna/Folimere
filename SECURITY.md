@@ -13,8 +13,9 @@ Folimere is currently in public beta. Only the latest release receives security 
 
 Do not open a public issue for security bugs.
 
-Report potential vulnerabilities privately through GitHub Private Vulnerability Reporting at:
-https://github.com/CinderLuna/Folimere/security/advisories/new
+Report potential vulnerabilities privately through either:
+- GitHub Private Vulnerability Reporting: https://github.com/CinderLuna/Folimere/security/advisories/new
+- Email: `security@cinderluna.com`
 
 Include:
 - A description of the issue.
