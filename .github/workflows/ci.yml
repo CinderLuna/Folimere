@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main]
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run engineering checks
+        run: python tools/Check-Engineering.py
+
+      - name: Install Qt 6.9.3 (MinGW)
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: "6.9.3"
+          host: windows
+          target: desktop
+          arch: win64_mingw
+          tools: tools_mingw1310,tools_ninja,tools_cmake
+          set-env: true
+
+      - name: Configure, build, and test
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $qtPrefix = $env:QT_ROOT_DIR
+          if (-not $qtPrefix) {
+            $qtPrefix = Split-Path -Parent (Split-Path -Parent (Get-Command windeployqt.exe).Source)
+          }
+          $gxx = Get-ChildItem -Path (Split-Path -Parent (Split-Path -Parent $qtPrefix)) -Recurse -Filter g++.exe -ErrorAction SilentlyContinue |
+            Select-Object -First 1 -ExpandProperty FullName
+          if (-not $gxx) {
+            $gxx = (Get-Command g++.exe).Source
+          }
+          $compilerBin = Split-Path -Parent $gxx
+          $env:PATH = "$compilerBin;$qtPrefix\bin;$env:PATH"
+          $env:QT_QPA_PLATFORM_PLUGIN_PATH = "$qtPrefix\plugins\platforms"
+          $env:QT_FORCE_STDERR_LOGGING = '1'
+          $env:FOLIMERE_QT_ROOT = $qtPrefix
+          $env:FOLIMERE_MINGW_BIN = $compilerBin
+
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release "-DCMAKE_PREFIX_PATH=$qtPrefix" "-DCMAKE_CXX_COMPILER=$gxx"
+          cmake --build build --parallel 4
+          ctest --test-dir build --output-on-failure
+
+      - name: Verify portable deployment bundle
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $qtPrefix = $env:QT_ROOT_DIR
+          if (-not $qtPrefix) {
+            $qtPrefix = Split-Path -Parent (Split-Path -Parent (Get-Command windeployqt.exe).Source)
+          }
+          $gxx = Get-ChildItem -Path (Split-Path -Parent (Split-Path -Parent $qtPrefix)) -Recurse -Filter g++.exe -ErrorAction SilentlyContinue |
+            Select-Object -First 1 -ExpandProperty FullName
+          if (-not $gxx) {
+            $gxx = (Get-Command g++.exe).Source
+          }
+          $compilerBin = Split-Path -Parent $gxx
+          powershell -ExecutionPolicy Bypass -File tools/Deploy-Windows.ps1 -QtPrefix $qtPrefix -CompilerBin $compilerBin -Clean
