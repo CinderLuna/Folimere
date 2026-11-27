@@ -48,7 +48,7 @@ qt_add_resources(folimere_desktop tutorial_mascot PREFIX "/brand" BASE "assets/b
 qt_add_resources(folimere_desktop launcher_art PREFIX "/brand" BASE "assets/brand" FILES assets/brand/startup-banner.svg assets/brand/folimere-mark.svg)
 file(GLOB FOLIMERE_TOOLBAR_ICONS CONFIGURE_DEPENDS "assets/icons/fluent/*.svg")
 qt_add_resources(folimere_desktop toolbar_icons PREFIX "/icons" BASE "assets/icons" FILES ${FOLIMERE_TOOLBAR_ICONS})
-add_executable(folimere src/desktop/main.cpp)
+add_executable(folimere src/desktop/main.cpp $<$<BOOL:${WIN32}>:src/desktop/folimere.rc>)
 set_target_properties(folimere PROPERTIES WIN32_EXECUTABLE "$<NOT:$<CONFIG:Debug>>")
 target_link_libraries(folimere PRIVATE folimere_desktop)
 option(FOLIMERE_DEPLOY_TO_BUILD "Deploy Qt runtime libraries and plugins to build directory for IDE debugging" ON)

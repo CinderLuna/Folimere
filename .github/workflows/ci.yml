@@ -3,6 +3,7 @@ name: CI
 on:
   push:
     branches: [main, dev]
+    tags: ["v*"]
   pull_request:
     branches: [main]
 
@@ -48,17 +49,19 @@ jobs:
           $env:PATH = "$compilerBin;$qtPrefix\bin;$env:PATH"
           $env:QT_QPA_PLATFORM_PLUGIN_PATH = "$qtPrefix\plugins\platforms"
           $env:QT_FORCE_STDERR_LOGGING = '1'
-          $env:FOLIMERE_QT_ROOT = $qtPrefix
-          $env:FOLIMERE_MINGW_BIN = $compilerBin
 
           cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release "-DCMAKE_PREFIX_PATH=$qtPrefix" "-DCMAKE_CXX_COMPILER=$gxx"
           cmake --build build --parallel 4
           ctest --test-dir build --output-on-failure
 
-      - name: Verify portable deployment bundle
+      - name: Build NSIS installer and portable archive
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
+          if (-not (Get-Command makensis.exe -ErrorAction SilentlyContinue) -and
+              -not (Test-Path 'C:\Program Files (x86)\NSIS\makensis.exe')) {
+            choco install nsis -y --no-progress
+          }
           $qtPrefix = $env:QT_ROOT_DIR
           if (-not $qtPrefix) {
             $qtPrefix = Split-Path -Parent (Split-Path -Parent (Get-Command windeployqt.exe).Source)
@@ -69,4 +72,36 @@ jobs:
             $gxx = (Get-Command g++.exe).Source
           }
           $compilerBin = Split-Path -Parent $gxx
-          powershell -ExecutionPolicy Bypass -File tools/Deploy-Windows.ps1 -QtPrefix $qtPrefix -CompilerBin $compilerBin -Clean
+          powershell -ExecutionPolicy Bypass -File tools/Build-Installer.ps1 -QtPrefix $qtPrefix -CompilerBin $compilerBin
+
+      - name: Upload Windows release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: folimere-win64
+          path: |
+            dist/Folimere-*-win64-setup.exe
+            dist/Folimere-*-win64-portable.zip
+            dist/SHA256SUMS.txt
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download Windows artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: folimere-win64
+          path: artifacts
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          files: |
+            artifacts/Folimere-*-win64-setup.exe
+            artifacts/Folimere-*-win64-portable.zip
+            artifacts/SHA256SUMS.txt
